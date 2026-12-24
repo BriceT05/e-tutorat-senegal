@@ -1,7 +1,5 @@
 // Point d'entrée React — routeur SPA basé sur l'état (pas react-router).
 // La navigation se fait via setPage() pour éviter des rechargements complets.
-import '@fontsource-variable/bricolage-grotesque/index.css'
-import '@fontsource-variable/figtree/index.css'
 import './index.css'
 import { StrictMode, useState, useEffect } from 'react'
 import api from './api.js'

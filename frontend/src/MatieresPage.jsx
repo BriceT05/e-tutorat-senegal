@@ -2,7 +2,6 @@
 // Charge le nombre de tuteurs par matière depuis l'API pour afficher un compteur en temps réel.
 // Le clic sur une matière navigue vers TuteursPage avec le filtre pré-sélectionné.
 import { useState, useEffect } from 'react';
-import useIsMobile from './useIsMobile';
 import { motion } from 'framer-motion';
 import api from './api.js';
 import {
@@ -10,12 +9,12 @@ import {
 } from 'lucide-react';
 
 const C = {
-  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
-  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
-  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8',
+  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
+  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
+  muted: '#524036', light: '#6B7280', border: '#E9D5A0',
 };
-const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
-const SANS = '"Figtree Variable", "Figtree", sans-serif';
+const SERIF = '"Playfair Display", serif';
+const SANS = '"Inter", sans-serif';
 
 const FadeIn = ({ children, delay = 0, style = {} }) => (
   <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
@@ -31,9 +30,9 @@ const CATEGORIES = [
     color: '#3B82F6',
     bg: '#EFF6FF',
     matieres: [
-      { name: 'Mathématiques',                     image: '/img/m-maths.webp',    niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Algèbre, géométrie, analyse, probabilités' },
-      { name: 'Physique-Chimie',                   image: '/img/m-physique.webp', niveaux: ['Collège', 'Lycée'],             desc: 'Mécanique, thermodynamique, chimie organique' },
-      { name: 'Sciences de la Vie et de la Terre', image: '/img/m-svt.webp', dbKey: 'SVT', niveaux: ['Collège', 'Lycée'],          desc: 'Biologie, géologie, écologie, génétique' },
+      { name: 'Mathématiques',                     image: '/Mathématique.jpg',    niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Algèbre, géométrie, analyse, probabilités' },
+      { name: 'Physique-Chimie',                   image: '/Physique chimie.jpg', niveaux: ['Collège', 'Lycée'],             desc: 'Mécanique, thermodynamique, chimie organique' },
+      { name: 'Sciences de la Vie et de la Terre', image: '/SVT.jpg', dbKey: 'SVT', niveaux: ['Collège', 'Lycée'],          desc: 'Biologie, géologie, écologie, génétique' },
     ],
   },
   {
@@ -42,10 +41,10 @@ const CATEGORIES = [
     color: '#8B5CF6',
     bg: '#F5F3FF',
     matieres: [
-      { name: 'Français',  image: '/img/m-francais.webp',  niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Grammaire, dissertation, littérature, dictée' },
-      { name: 'Anglais',   image: '/img/m-anglais.webp',   niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Conversation, grammaire, TOEFL, IELTS' },
-      { name: 'Arabe',     image: '/img/m-arabe.webp',     niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Arabe classique, Coran, langue courante' },
-      { name: 'Espagnol',  image: '/img/m-espagnol.webp',  niveaux: ['Collège', 'Lycée'],             desc: 'Grammaire, conversation, DELE' },
+      { name: 'Français',  image: '/Français.jpg',  niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Grammaire, dissertation, littérature, dictée' },
+      { name: 'Anglais',   image: '/Anglais.jpg',   niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Conversation, grammaire, TOEFL, IELTS' },
+      { name: 'Arabe',     image: '/Arabe.jpg',     niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Arabe classique, Coran, langue courante' },
+      { name: 'Espagnol',  image: '/Espagnol.jpg',  niveaux: ['Collège', 'Lycée'],             desc: 'Grammaire, conversation, DELE' },
     ],
   },
   {
@@ -54,19 +53,19 @@ const CATEGORIES = [
     color: '#10B981',
     bg: '#ECFDF5',
     matieres: [
-      { name: 'Histoire-Géographie', image: '/img/m-histoire-geo.webp', dbKey: 'Histoire-Géo', niveaux: ['Collège', 'Lycée'], desc: 'Histoire du Sénégal, géo mondiale, cartographie' },
-      { name: 'Philosophie',         image: '/img/m-philosophie.webp',        niveaux: ['Lycée'],              desc: 'Dissertation, commentaire de texte, argumentation' },
-      { name: 'Économie',            image: '/img/m-economie.webp',           niveaux: ['Lycée'],              desc: 'Micro, macro-économie, gestion, comptabilité' },
-      { name: 'Éducation civique',   image: '/img/m-civique.webp',  niveaux: ['Primaire', 'Collège'], desc: 'Droits et devoirs, institutions sénégalaises' },
+      { name: 'Histoire-Géographie', image: '/Histoire Géograhie.jpg', dbKey: 'Histoire-Géo', niveaux: ['Collège', 'Lycée'], desc: 'Histoire du Sénégal, géo mondiale, cartographie' },
+      { name: 'Philosophie',         image: '/Philosophie.jpg',        niveaux: ['Lycée'],              desc: 'Dissertation, commentaire de texte, argumentation' },
+      { name: 'Économie',            image: '/Economie.jpg',           niveaux: ['Lycée'],              desc: 'Micro, macro-économie, gestion, comptabilité' },
+      { name: 'Éducation civique',   image: '/Education civique.jpg',  niveaux: ['Primaire', 'Collège'], desc: 'Droits et devoirs, institutions sénégalaises' },
     ],
   },
   {
     id: 'tech',
     label: 'Informatique & Technologie',
-    color: '#0B3FBF',
-    bg: '#EEF4FF',
+    color: '#F97316',
+    bg: '#FFF7ED',
     matieres: [
-      { name: 'Informatique', image: '/img/m-informatique.webp', niveaux: ['Collège', 'Lycée'], desc: 'Word, Excel, bureautique' },
+      { name: 'Informatique', image: '/Informatique.jpg', niveaux: ['Collège', 'Lycée'], desc: 'Word, Excel, bureautique' },
     ],
   },
   {
@@ -75,16 +74,15 @@ const CATEGORIES = [
     color: '#EC4899',
     bg: '#FDF2F8',
     matieres: [
-      { name: 'Musique',                  image: '/img/m-musique.webp',          niveaux: ['Primaire', 'Collège'],           desc: 'Solfège, guitare, piano, chant' },
-      { name: 'Arts plastiques',          image: '/img/m-arts.webp',   niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Dessin, peinture, arts graphiques' },
-      { name: 'Soutien scolaire général', image: '/img/m-soutien.webp', niveaux: ['Primaire', 'Collège'],           desc: 'Aide aux devoirs, méthode de travail, organisation' },
+      { name: 'Musique',                  image: '/Musique.jpg',          niveaux: ['Primaire', 'Collège'],           desc: 'Solfège, guitare, piano, chant' },
+      { name: 'Arts plastiques',          image: '/Arts plastique.jpg',   niveaux: ['Primaire', 'Collège', 'Lycée'], desc: 'Dessin, peinture, arts graphiques' },
+      { name: 'Soutien scolaire général', image: '/Soutien scolaire.jpg', niveaux: ['Primaire', 'Collège'],           desc: 'Aide aux devoirs, méthode de travail, organisation' },
     ],
   },
 ];
 
 
 export default function MatieresPage({ onGoHome, onTuteurs }) {
-  const isMobile = useIsMobile();
   const [search, setSearch] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [tuteursByMatiere, setTuteursByMatiere] = useState({});
@@ -125,7 +123,7 @@ export default function MatieresPage({ onGoHome, onTuteurs }) {
     <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS }}>
       {/* Nav */}
       <div style={{
-        position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(245,248,255,0.95)',
+        position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(255,253,245,0.95)',
         backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.border}`,
       }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 5%', height: '72px', display: 'flex', alignItems: 'center', gap: '24px' }}>
@@ -133,7 +131,7 @@ export default function MatieresPage({ onGoHome, onTuteurs }) {
             <ArrowLeft size={20} /> Accueil
           </button>
           <div style={{ flex: 1, textAlign: 'center' }}>
-            <span style={{ fontFamily: SERIF, fontWeight: 700, fontSize: isMobile ? '1rem' : '1.3rem', color: C.text, whiteSpace: 'nowrap' }}>Matières</span>
+            <span style={{ fontFamily: SERIF, fontWeight: 800, fontSize: '1.3rem', color: C.text }}>Toutes les matières</span>
           </div>
           <button onClick={onTuteurs} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: C.primary, border: 'none', color: '#fff', cursor: 'pointer', fontWeight: 700, fontSize: '0.9rem', fontFamily: SANS, padding: '8px 18px', borderRadius: '999px' }}>
             Nos tuteurs <ArrowRight size={16} />
@@ -142,24 +140,33 @@ export default function MatieresPage({ onGoHome, onTuteurs }) {
       </div>
 
       {/* Hero */}
-      <div style={{ backgroundImage: 'linear-gradient(90deg, rgba(6,26,77,0.93) 0%, rgba(6,26,77,0.7) 60%, rgba(6,26,77,0.45) 100%), url(/img/classe-uniformes.webp)', backgroundSize: 'cover', backgroundPosition: 'center', padding: '80px 5% 64px' }}>
+      <div style={{ background: `linear-gradient(135deg, ${C.accent} 0%, rgba(251,191,36,0.1) 100%)`, padding: '64px 5% 52px', borderBottom: `1px solid ${C.border}` }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
           <FadeIn>
-            <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', color: '#fff', fontWeight: 700, lineHeight: 1.1, margin: '0 0 16px 0' }}>
-              Toutes les matières
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: 'rgba(249,115,22,0.1)', padding: '7px 16px', borderRadius: '100px', color: C.primary, fontWeight: 700, fontSize: '0.85rem', marginBottom: '20px' }}>
+              <BookOpen size={15} /> {totalMatieres} matières disponibles
+            </div>
+            <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.4rem, 4vw, 3.6rem)', color: C.text, fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px 0' }}>
+              Toutes les <span style={{ color: C.primary, fontStyle: 'italic' }}>matières</span>
             </h1>
-            <p style={{ fontSize: '1.15rem', color: 'rgba(255,255,255,0.85)', maxWidth: '56ch', lineHeight: 1.6, margin: '0 0 32px 0' }}>
-              Du CI à la Terminale, nos tuteurs couvrent toutes les matières du programme sénégalais.
+            <p style={{ fontSize: '1.2rem', color: C.muted, maxWidth: '560px', lineHeight: 1.6, margin: '0 0 32px 0' }}>
+              Du CI à la Terminale et au-delà — nos tuteurs qualifiés couvrent toutes les matières du programme sénégalais.
             </p>
-            <div style={{ display: 'flex', gap: '40px', flexWrap: 'wrap' }}>
+            {/* Stats */}
+            <div style={{ display: 'flex', gap: '32px', flexWrap: 'wrap' }}>
               {[
-                { value: `${totalMatieres}+`, label: 'Matières' },
-                { value: totalTuteursAPI !== null ? `${totalTuteursAPI}` : '—', label: 'Tuteurs inscrits' },
-                { value: '5', label: 'Niveaux scolaires' },
-              ].map(({ value, label }) => (
-                <div key={label}>
-                  <div style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '2rem', color: '#fff', lineHeight: 1 }}>{value}</div>
-                  <div style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.75)', marginTop: '4px' }}>{label}</div>
+                { icon: BookOpen, value: `${totalMatieres}+`, label: 'Matières' },
+                { icon: Users, value: totalTuteursAPI !== null ? `${totalTuteursAPI}` : '—', label: 'Tuteurs inscrits' },
+                { icon: GraduationCap, value: '5', label: 'Niveaux scolaires' },
+              ].map(({ icon: Icon, value, label }) => (
+                <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '14px', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `1px solid rgba(249,115,22,0.2)` }}>
+                    <Icon size={22} color={C.primary} />
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 900, fontSize: '1.4rem', color: C.text, lineHeight: 1 }}>{value}</div>
+                    <div style={{ fontSize: '0.82rem', color: C.light, fontWeight: 600 }}>{label}</div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -245,10 +252,10 @@ export default function MatieresPage({ onGoHome, onTuteurs }) {
                               </div>
                               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid rgba(255,255,255,0.25)' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fff', fontSize: '0.85rem', fontWeight: 700, fontFamily: SANS, textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
-                                  <Users size={14} color="#2E8BFF" />
+                                  <Users size={14} color="#FBBF24" />
                                   {count !== null ? `${count} tuteur${count !== 1 ? 's' : ''}` : 'Tuteurs disponibles'}
                                 </div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#2E8BFF', fontWeight: 800, fontSize: '0.88rem', fontFamily: SANS, textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: '#FBBF24', fontWeight: 800, fontSize: '0.88rem', fontFamily: SANS, textShadow: '0 1px 4px rgba(0,0,0,0.4)' }}>
                                   Voir <ChevronRight size={15} />
                                 </div>
                               </div>
@@ -266,7 +273,7 @@ export default function MatieresPage({ onGoHome, onTuteurs }) {
 
         {/* CTA bottom */}
         <FadeIn delay={0.3}>
-          <div style={{ marginTop: '72px', backgroundColor: '#061A4D', borderRadius: '20px', padding: '48px', textAlign: 'center', color: '#fff' }}>
+          <div style={{ marginTop: '72px', background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`, borderRadius: '28px', padding: '48px', textAlign: 'center', color: '#fff' }}>
             <h2 style={{ fontFamily: SERIF, fontSize: '2.2rem', fontWeight: 900, margin: '0 0 12px 0' }}>
               Vous ne trouvez pas votre matière ?
             </h2>

@@ -12,12 +12,12 @@ import {
 } from 'lucide-react';
 
 const C = {
-  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
-  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
-  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8',
+  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
+  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
+  muted: '#524036', light: '#6B7280', border: '#E9D5A0',
 };
-const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
-const SANS = '"Figtree Variable", "Figtree", sans-serif';
+const SERIF = '"Playfair Display", serif';
+const SANS = '"Inter", sans-serif';
 
 const FadeIn = ({ children, delay = 0, style = {} }) => (
   <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
@@ -52,7 +52,7 @@ const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numer
 const ArticleCard = ({ article, onClick }) => {
   const cs = catStyle(article.categorie);
   return (
-    <motion.div onClick={onClick} whileHover={{ borderColor: C.primary }}
+    <motion.div onClick={onClick} whileHover={{ y: -4, boxShadow: '0 16px 48px rgba(62,42,31,0.12)' }}
       style={{ backgroundColor: C.surface, borderRadius: '20px', border: `1px solid ${C.border}`, overflow: 'hidden', cursor: 'pointer', transition: 'box-shadow 0.2s' }}>
       {article.coverUrl && (
         <div style={{ height: '180px', overflow: 'hidden', backgroundColor: C.accent }}>
@@ -154,7 +154,7 @@ export default function BlogPage({ onGoHome, onTuteurs }) {
   if (selectedArticle) {
     return (
       <div>
-        <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(245,248,255,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.border}` }}>
+        <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(255,253,245,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.border}` }}>
           <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 5%', height: '72px', display: 'flex', alignItems: 'center', gap: '24px' }}>
             <button onClick={onGoHome} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: C.muted, cursor: 'pointer', fontWeight: 600, fontSize: '0.95rem', fontFamily: SANS }}>
               <ArrowLeft size={20} /> Accueil
@@ -177,7 +177,7 @@ export default function BlogPage({ onGoHome, onTuteurs }) {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS }}>
       {/* Nav */}
-      <div style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(245,248,255,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.border}` }}>
+      <div style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(255,253,245,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.border}` }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', padding: '0 5%', height: '72px', display: 'flex', alignItems: 'center', gap: '24px' }}>
           <button onClick={onGoHome} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', color: C.muted, cursor: 'pointer', fontWeight: 600, fontSize: '0.95rem', fontFamily: SANS }}>
             <ArrowLeft size={20} /> Accueil
@@ -192,14 +192,18 @@ export default function BlogPage({ onGoHome, onTuteurs }) {
       </div>
 
       {/* Hero */}
-      <div style={{ backgroundImage: 'linear-gradient(90deg, rgba(6,26,77,0.93) 0%, rgba(6,26,77,0.7) 60%, rgba(6,26,77,0.45) 100%), url(/img/eleve-ordinateur.webp)', backgroundSize: 'cover', backgroundPosition: 'center', padding: isMobile ? '48px 5% 44px' : '80px 5% 72px' }}>
+      <div style={{ background: `linear-gradient(135deg, ${C.accent} 0%, rgba(251,191,36,0.1) 100%)`, padding: '64px 5% 52px', borderBottom: `1px solid ${C.border}` }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
           <FadeIn>
-            <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.2rem, 4vw, 3.4rem)', color: '#fff', fontWeight: 700, lineHeight: 1.1, margin: '0 0 16px 0' }}>
-              Le blog de la communauté
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', backgroundColor: 'rgba(249,115,22,0.1)', padding: '7px 16px', borderRadius: '100px', color: C.primary, fontWeight: 700, fontSize: '0.85rem', marginBottom: '20px' }}>
+              <Users size={15} /> Blog communautaire
+            </div>
+            <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2.4rem, 4vw, 3.6rem)', color: C.text, fontWeight: 900, lineHeight: 1.1, margin: '0 0 16px 0' }}>
+              Le Blog de{' '}
+              <span style={{ color: C.primary, fontStyle: 'italic' }}>la Communauté</span>
             </h1>
-            <p style={{ fontSize: isMobile ? '1rem' : '1.15rem', color: 'rgba(255,255,255,0.85)', maxWidth: '58ch', lineHeight: 1.6, margin: 0 }}>
-              Étudiants, professeurs et parents partagent leurs conseils et leurs expériences sur l'éducation au Sénégal.
+            <p style={{ fontSize: isMobile ? '1rem' : '1.2rem', color: C.muted, maxWidth: '620px', lineHeight: 1.6, margin: 0 }}>
+              Un espace ouvert où étudiants, chercheurs, professeurs et parents partagent leurs connaissances et expériences sur l'éducation au Sénégal.
             </p>
           </FadeIn>
         </div>
@@ -233,6 +237,7 @@ export default function BlogPage({ onGoHome, onTuteurs }) {
         ) : articles.length === 0 ? (
           <FadeIn>
             <div style={{ textAlign: 'center', padding: '64px 40px', backgroundColor: C.surface, borderRadius: '28px', border: `2px dashed ${C.border}`, marginBottom: '64px' }}>
+              <div style={{ fontSize: '5rem', marginBottom: '20px' }}>✍️</div>
               <h2 style={{ fontFamily: SERIF, fontSize: '2rem', color: C.text, fontWeight: 800, margin: '0 0 14px 0' }}>
                 {search || activeCategory !== 'all' ? 'Aucun article trouvé' : "Aucun article pour l'instant"}
               </h2>
@@ -281,14 +286,15 @@ export default function BlogPage({ onGoHome, onTuteurs }) {
         {/* Newsletter */}
         {!loading && (
           <FadeIn delay={0.2}>
-            <div style={{ marginTop: '64px', backgroundColor: '#061A4D', borderRadius: '20px', padding: isMobile ? '32px 20px' : '52px', textAlign: 'center', color: '#fff' }}>
+            <div style={{ marginTop: '64px', background: `linear-gradient(135deg, ${C.primary}, ${C.secondary})`, borderRadius: '28px', padding: isMobile ? '32px 20px' : '52px', textAlign: 'center', color: '#fff' }}>
+              <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>📬</div>
               <h2 style={{ fontFamily: SERIF, fontSize: '2rem', fontWeight: 900, margin: '0 0 10px 0' }}>Restez informé</h2>
               <p style={{ fontSize: '1.05rem', opacity: 0.9, maxWidth: '480px', margin: '0 auto 28px' }}>
                 Recevez nos meilleurs articles, conseils de tuteurs et actus de l'éducation sénégalaise dès leur publication.
               </p>
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', maxWidth: '500px', margin: '0 auto' }}>
                 <input placeholder="votre@email.com" style={{ flex: 1, minWidth: 0, padding: '13px 20px', borderRadius: '999px', border: 'none', fontFamily: SANS, fontSize: '0.95rem', outline: 'none' }} />
-                <button style={{ backgroundColor: C.primary, color: '#fff', border: 'none', padding: '13px 24px', borderRadius: '999px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', fontFamily: SANS, whiteSpace: 'nowrap' }}>
+                <button style={{ backgroundColor: C.text, color: '#fff', border: 'none', padding: '13px 24px', borderRadius: '999px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', fontFamily: SANS, whiteSpace: 'nowrap' }}>
                   S'abonner
                 </button>
               </div>

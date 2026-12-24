@@ -13,19 +13,19 @@ import {
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 const C = {
-  primary: '#0B3FBF',
-  secondary: '#2E8BFF',
-  background: '#F5F8FF',
+  primary: '#F97316',
+  secondary: '#FBBF24',
+  background: '#FFFDF5',
   surface: '#FFFFFF',
-  accent: '#E3EDFF',
-  text: '#0A1B44',
-  muted: '#3F4F75',
-  light: '#65739A',
-  border: '#D5E1F8',
+  accent: '#FEF3C7',
+  text: '#3E2A1F',
+  muted: '#524036',
+  light: '#6B7280',
+  border: '#E9D5A0',
   error: '#DC2626',
 };
-const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
-const SANS = '"Figtree Variable", "Figtree", sans-serif';
+const SERIF = '"Playfair Display", serif';
+const SANS = '"Inter", sans-serif';
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 const REGIONS = ['Dakar', 'Thiès', 'Saint-Louis', 'Ziguinchor', 'Kaolack', 'Touba', 'Mbour', 'Diourbel', 'Tambacounda', 'Kolda', 'Matam', 'Fatick', 'Kaffrine', 'Kédougou', 'Sédhiou'];
@@ -34,6 +34,14 @@ const MATIERES = ['Mathématiques', 'Physique-Chimie', 'Français', 'Anglais', '
 const DIPLOMES = ['BFEM', 'BAC', 'BTS', 'Licence', 'Master', 'Doctorat', 'Autre'];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
+const GeoPatter = () => (
+  <div style={{
+    position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.04,
+    backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23F97316' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+    backgroundSize: '40px 40px',
+  }} />
+);
+
 const Field = ({ label, required, error, children }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
     <label style={{ fontSize: '0.95rem', fontWeight: 700, color: C.text, fontFamily: SANS }}>
@@ -69,7 +77,7 @@ const InputField = ({ icon: Icon, label, required, type = 'text', value, onChang
       <input
         type={type} value={value} onChange={onChange} placeholder={placeholder}
         style={{ ...inputStyle(!!error), paddingLeft: Icon ? '46px' : '18px' }}
-        onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(11,63,191,0.12)`; }}
+        onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(249,115,22,0.12)`; }}
         onBlur={e => { e.target.style.borderColor = error ? C.error : C.border; e.target.style.boxShadow = 'none'; }}
         {...rest}
       />
@@ -84,7 +92,7 @@ const SelectField = ({ icon: Icon, label, required, value, onChange, options, pl
       <ChevronDown size={16} style={{ position: 'absolute', right: '16px', top: '50%', transform: 'translateY(-50%)', color: C.light, pointerEvents: 'none' }} />
       <select value={value} onChange={onChange}
         style={{ ...inputStyle(!!error), paddingLeft: Icon ? '46px' : '18px', paddingRight: '40px', appearance: 'none', cursor: 'pointer', backgroundColor: C.surface }}
-        onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(11,63,191,0.12)`; }}
+        onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(249,115,22,0.12)`; }}
         onBlur={e => { e.target.style.borderColor = error ? C.error : C.border; e.target.style.boxShadow = 'none'; }}>
         <option value="">{placeholder}</option>
         {options.map(o => <option key={o} value={o}>{o}</option>)}
@@ -125,7 +133,7 @@ const PasswordInput = ({ label, required, value, onChange, error, placeholder })
         <Lock size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: C.light, pointerEvents: 'none' }} />
         <input type={show ? 'text' : 'password'} value={value} onChange={onChange} placeholder={placeholder || '••••••••'}
           style={{ ...inputStyle(!!error), paddingLeft: '46px', paddingRight: '46px' }}
-          onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(11,63,191,0.12)`; }}
+          onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(249,115,22,0.12)`; }}
           onBlur={e => { e.target.style.borderColor = error ? C.error : C.border; e.target.style.boxShadow = 'none'; }} />
         <button type="button" onClick={() => setShow(s => !s)}
           style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: C.light, padding: '4px' }}>
@@ -140,25 +148,45 @@ const PasswordInput = ({ label, required, value, onChange, error, placeholder })
 // Affiche une coche verte pour les étapes terminées, le numéro pour les suivantes
 const STEPS_LABELS = ['Profil', 'Infos personnelles', 'Détails', 'Vérification'];
 
-const Stepper = ({ step }) => (
-  <div style={{ marginBottom: '36px' }}>
-    <div style={{ display: 'flex', gap: '6px', marginBottom: '10px' }}>
-      {STEPS_LABELS.map((label, i) => (
-        <div key={label} style={{ flex: 1, height: '3px', borderRadius: '3px', backgroundColor: step > i ? C.primary : C.border, transition: 'background-color 0.3s' }} />
-      ))}
+const Stepper = ({ step }) => {
+  const isMobile = useIsMobile();
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0', marginBottom: '36px' }}>
+      {STEPS_LABELS.map((label, i) => {
+        const idx = i + 1;
+        const done = step > idx;
+        const active = step === idx;
+        return (
+          <div key={label} style={{ display: 'flex', alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
+              <div style={{
+                width: isMobile ? '36px' : '44px', height: isMobile ? '36px' : '44px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontWeight: 800, fontSize: isMobile ? '0.85rem' : '1rem', fontFamily: SANS, transition: 'all 0.3s',
+                backgroundColor: done || active ? C.primary : C.accent,
+                color: done || active ? '#fff' : C.light,
+                boxShadow: active ? `0 8px 20px rgba(249,115,22,0.35)` : 'none',
+                border: `3px solid ${done || active ? C.primary : C.border}`,
+              }}>
+                {done ? <Check size={isMobile ? 16 : 20} /> : idx}
+              </div>
+              {!isMobile && <span style={{ fontSize: '0.78rem', fontWeight: active ? 700 : 500, color: active ? C.primary : C.light, fontFamily: SANS, whiteSpace: 'nowrap' }}>{label}</span>}
+            </div>
+            {i < STEPS_LABELS.length - 1 && (
+              <div style={{ width: isMobile ? '40px' : '80px', height: '2px', backgroundColor: step > idx ? C.primary : C.border, margin: isMobile ? '0 2px' : '0 4px', marginBottom: isMobile ? 0 : '26px', transition: 'background-color 0.3s' }} />
+            )}
+          </div>
+        );
+      })}
     </div>
-    <div style={{ fontSize: '0.88rem', color: C.light, fontFamily: SANS, fontWeight: 500 }}>
-      Étape {step} sur 4 · <span style={{ color: C.text, fontWeight: 600 }}>{STEPS_LABELS[step - 1]}</span>
-    </div>
-  </div>
-);
+  );
+};
 
 // ─── ÉTAPE 1 — Choix du profil ───────────────────────────────────────────────
 const Step1 = ({ role, setRole }) => (
   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4 }}>
-    <div style={{ marginBottom: '28px' }}>
+    <div style={{ textAlign: 'center', marginBottom: '32px' }}>
       <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.8rem, 5vw, 2.4rem)', color: C.text, margin: '0 0 12px', fontWeight: 700 }}>
-        Qui êtes-vous ?
+        Qui êtes-<span style={{ color: C.primary, fontStyle: 'italic' }}>vous ?</span>
       </h2>
       <p style={{ fontSize: '1.05rem', color: C.muted, fontFamily: SANS }}>Choisissez votre profil pour personnaliser votre expérience.</p>
     </div>
@@ -170,32 +198,30 @@ const Step1 = ({ role, setRole }) => (
 const StepRoleGrid = ({ role, setRole }) => {
   const isMobile = useIsMobile();
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '16px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: isMobile ? '16px' : '24px', maxWidth: '600px', margin: '0 auto' }}>
       {[
-        { id: 'eleve', img: '/img/eleve-bureau.webp', title: 'Élève ou parent', desc: "Je cherche un tuteur, du CI à la Terminale." },
-        { id: 'tuteur', img: '/img/tuteur-devoirs.webp', title: 'Tuteur', desc: "Je veux donner des cours aux élèves sénégalais." },
-      ].map(({ id, img, title, desc }) => {
+        { id: 'eleve', emoji: '🎓', title: 'Élève / Parent', desc: "Je cherche un tuteur pour moi ou mon enfant. Du CI à la Terminale.", color: '#DBEAFE', accent: '#2563EB' },
+        { id: 'tuteur', emoji: '👨🏾‍🏫', title: 'Tuteur', desc: "Je veux enseigner et accompagner des élèves sénégalais.", color: C.accent, accent: C.primary },
+      ].map(({ id, emoji, title, desc, color, accent }) => {
         const active = role === id;
         return (
-          <button key={id} type="button" onClick={() => setRole(id)} aria-pressed={active}
+          <motion.div key={id} onClick={() => setRole(id)} whileHover={{ y: -4 }} whileTap={{ scale: 0.98 }}
             style={{
-              padding: 0, borderRadius: '16px', cursor: 'pointer', textAlign: 'left', overflow: 'hidden',
-              border: `2px solid ${active ? C.primary : C.border}`, backgroundColor: C.surface,
-              boxShadow: active ? '0 0 0 4px rgba(11,63,191,0.12)' : 'none',
-              transition: 'border-color 0.2s, box-shadow 0.2s', fontFamily: SANS,
+              padding: isMobile ? '24px 20px' : '36px 28px', borderRadius: '24px', cursor: 'pointer', textAlign: 'center',
+              border: `3px solid ${active ? accent : C.border}`,
+              backgroundColor: active ? color : C.surface,
+              boxShadow: active ? `0 12px 32px rgba(249,115,22,0.15)` : '0 4px 16px rgba(62,42,31,0.05)',
+              transition: 'all 0.25s', position: 'relative',
             }}>
-            <div style={{ position: 'relative', aspectRatio: isMobile ? '16 / 7' : '4 / 3', backgroundImage: `url(${img})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
-              {active && (
-                <div style={{ position: 'absolute', top: '12px', right: '12px', width: '28px', height: '28px', borderRadius: '50%', backgroundColor: C.primary, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Check size={16} color="#fff" />
-                </div>
-              )}
-            </div>
-            <div style={{ padding: '16px 18px 18px' }}>
-              <div style={{ fontFamily: SERIF, fontSize: '1.2rem', color: C.text, fontWeight: 700, marginBottom: '4px' }}>{title}</div>
-              <div style={{ fontSize: '0.92rem', color: C.muted, lineHeight: 1.5 }}>{desc}</div>
-            </div>
-          </button>
+            {active && (
+              <div style={{ position: 'absolute', top: '14px', right: '14px', width: '26px', height: '26px', borderRadius: '50%', backgroundColor: accent, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <Check size={15} color="#fff" />
+              </div>
+            )}
+            <div style={{ fontSize: '56px', marginBottom: '16px' }}>{emoji}</div>
+            <h3 style={{ fontFamily: SERIF, fontSize: '1.4rem', color: C.text, margin: '0 0 10px', fontWeight: 700 }}>{title}</h3>
+            <p style={{ fontSize: '0.95rem', color: C.muted, lineHeight: 1.55, margin: 0, fontFamily: SANS }}>{desc}</p>
+          </motion.div>
         );
       })}
     </div>
@@ -207,9 +233,9 @@ const Step2 = ({ data, set, errors }) => {
   const isMobile = useIsMobile();
   return (
   <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4 }}>
-    <div style={{ marginBottom: '28px' }}>
+    <div style={{ textAlign: 'center', marginBottom: '36px' }}>
       <h2 style={{ fontFamily: SERIF, fontSize: isMobile ? '1.8rem' : '2.2rem', color: C.text, margin: '0 0 10px', fontWeight: 700 }}>
-        Vos informations
+        Vos <span style={{ color: C.primary, fontStyle: 'italic' }}>informations</span>
       </h2>
       <p style={{ fontSize: '1.05rem', color: C.muted, fontFamily: SANS }}>Ces informations restent confidentielles.</p>
     </div>
@@ -232,7 +258,7 @@ const Step2 = ({ data, set, errors }) => {
 };
 
 const PW_STRENGTH_LABELS = ['Très faible', 'Faible', 'Moyen', 'Fort', 'Très fort'];
-const PW_STRENGTH_COLORS = ['#DC2626', '#F59E0B', '#2E8BFF', '#10B981', '#059669'];
+const PW_STRENGTH_COLORS = ['#DC2626', '#F59E0B', '#FBBF24', '#10B981', '#059669'];
 export const pwStrength = (p) => [/.{8,}/, /[A-Z]/, /[0-9]/, /[^A-Za-z0-9]/].filter(r => r.test(p)).length;
 
 const PasswordField = ({ label, required, value, onChange, error, placeholder, showStrength }) => {
@@ -244,7 +270,7 @@ const PasswordField = ({ label, required, value, onChange, error, placeholder, s
         <Lock size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: C.light, pointerEvents: 'none' }} />
         <input type={show ? 'text' : 'password'} value={value} onChange={onChange} placeholder={placeholder || '••••••••'}
           style={{ ...inputStyle(!!error), paddingLeft: '46px', paddingRight: '46px' }}
-          onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(11,63,191,0.12)`; }}
+          onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(249,115,22,0.12)`; }}
           onBlur={e => { e.target.style.borderColor = error ? C.error : C.border; e.target.style.boxShadow = 'none'; }} />
         <button type="button" onClick={() => setShow(s => !s)}
           style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: C.light, padding: '4px' }}>
@@ -275,9 +301,9 @@ const Step3Eleve = ({ data, set, errors }) => {
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4 }}>
-      <div style={{ marginBottom: '28px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '36px' }}>
         <h2 style={{ fontFamily: SERIF, fontSize: isMobile ? '1.8rem' : '2.2rem', color: C.text, margin: '0 0 10px', fontWeight: 700 }}>
-          Votre profil élève
+          Votre <span style={{ color: C.primary, fontStyle: 'italic' }}>profil élève</span>
         </h2>
         <p style={{ fontSize: '1.05rem', color: C.muted, fontFamily: SANS }}>Ces informations nous aident à vous proposer les meilleurs tuteurs.</p>
       </div>
@@ -320,9 +346,9 @@ const Step3Tuteur = ({ data, set, errors }) => {
 
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.4 }}>
-      <div style={{ marginBottom: '28px' }}>
+      <div style={{ textAlign: 'center', marginBottom: '36px' }}>
         <h2 style={{ fontFamily: SERIF, fontSize: isMobile ? '1.8rem' : '2.2rem', color: C.text, margin: '0 0 10px', fontWeight: 700 }}>
-          Votre profil tuteur
+          Votre <span style={{ color: C.primary, fontStyle: 'italic' }}>profil tuteur</span>
         </h2>
         <p style={{ fontSize: '1.05rem', color: C.muted, fontFamily: SANS }}>Présentez vos compétences pour attirer les meilleurs élèves.</p>
       </div>
@@ -368,7 +394,7 @@ const Step3Tuteur = ({ data, set, errors }) => {
         <Field label="Bio (présentation courte)">
           <textarea value={data.bio || ''} onChange={e => set('bio', e.target.value)} rows={3} placeholder="Ex : Professeur certifié avec 5 ans d'expérience, spécialisé en Terminale S..."
             style={{ ...inputStyle(false), resize: 'vertical', lineHeight: 1.6 }}
-            onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(11,63,191,0.12)`; }}
+            onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = `0 0 0 3px rgba(249,115,22,0.12)`; }}
             onBlur={e => { e.target.style.borderColor = C.border; e.target.style.boxShadow = 'none'; }} />
         </Field>
       </div>
@@ -421,8 +447,9 @@ const Step4OTP = ({ email, onVerified }) => {
       style={{ textAlign: 'center' }}>
 
       <div style={{ marginBottom: '32px' }}>
+        <div style={{ fontSize: '48px', marginBottom: '16px' }}>📱</div>
         <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.6rem, 4vw, 2.2rem)', color: C.text, margin: '0 0 12px', fontWeight: 700 }}>
-          Vérifiez votre email
+          Vérifiez votre <span style={{ color: C.primary, fontStyle: 'italic' }}>email</span>
         </h2>
         <p style={{ fontSize: '1rem', color: C.muted, fontFamily: SANS, lineHeight: 1.6, margin: 0 }}>
           Un code à 6 chiffres a été envoyé à<br />
@@ -447,7 +474,7 @@ const Step4OTP = ({ email, onVerified }) => {
               border: `2.5px solid ${i === code.length ? C.primary : code[i] ? C.primary : C.border}`,
               backgroundColor: code[i] ? C.accent : C.surface,
               fontSize: '2rem', fontWeight: 900, color: C.primary, fontFamily: 'monospace',
-              boxShadow: i === code.length ? `0 0 0 3px rgba(11,63,191,0.18)` : 'none',
+              boxShadow: i === code.length ? `0 0 0 3px rgba(249,115,22,0.18)` : 'none',
               transition: 'all 0.15s',
             }}>
               {code[i] || ''}
@@ -458,6 +485,7 @@ const Step4OTP = ({ email, onVerified }) => {
 
       {error && (
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 16px', borderRadius: '12px', backgroundColor: '#FEF2F2', border: '1.5px solid #FECACA', marginBottom: '16px' }}>
+          <span style={{ fontSize: '1rem' }}>⚠️</span>
           <span style={{ color: C.error, fontSize: '0.9rem', fontWeight: 600, fontFamily: SANS }}>{error}</span>
         </div>
       )}
@@ -471,7 +499,7 @@ const Step4OTP = ({ email, onVerified }) => {
           color: '#fff', fontSize: '1.05rem', fontWeight: 700,
           cursor: (!loading && code.length === 6) ? 'pointer' : 'default',
           display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
-          boxShadow: (!loading && code.length === 6) ? '0 10px 25px rgba(11,63,191,0.35)' : 'none',
+          boxShadow: (!loading && code.length === 6) ? '0 10px 25px rgba(249,115,22,0.35)' : 'none',
           fontFamily: SANS, marginBottom: '16px', transition: 'all 0.2s',
         }}>
         {loading ? (
@@ -495,23 +523,23 @@ const StepSuccess = ({ role, prenom, onGoHome, onSuccess }) => (
     style={{ textAlign: 'center', padding: '20px 0' }}>
     <motion.div
       initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.2, duration: 0.5, ease: 'backOut' }}
-      style={{ width: '100px', height: '100px', borderRadius: '50%', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 32px', }}>
+      style={{ width: '100px', height: '100px', borderRadius: '50%', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 32px', boxShadow: `0 16px 40px rgba(249,115,22,0.25)` }}>
       <CheckCircle2 size={56} color={C.primary} />
     </motion.div>
 
     <h2 style={{ fontFamily: SERIF, fontSize: '2.5rem', color: C.text, margin: '0 0 16px', fontWeight: 700 }}>
-      Bienvenue, {prenom} !
+      Bienvenue, <span style={{ color: C.primary, fontStyle: 'italic' }}>{prenom} !</span>
     </h2>
     <p style={{ fontSize: '1.15rem', color: C.muted, lineHeight: 1.7, maxWidth: '480px', margin: '0 auto 40px', fontFamily: SANS }}>
       {role === 'tuteur'
-        ? "Votre profil tuteur est en cours de validation. Nous vous contacterons dans les 24h. Merci de rejoindre e-Tutorat."
+        ? "Votre profil tuteur est en cours de validation. Nous vous contacterons dans les 24h. Merci de rejoindre la famille e-Tutorat 🇸🇳"
         : "Votre compte est créé ! Vous pouvez maintenant rechercher des tuteurs et commencer vos séances d'apprentissage."
       }
     </p>
 
     <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
       <motion.button whileHover={{ scale: 1.03, y: -2 }} onClick={onSuccess}
-        style={{ padding: '1.1rem 2.4rem', borderRadius: '999px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1.1rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 25px rgba(11,63,191,0.35)', fontFamily: SANS }}>
+        style={{ padding: '1.1rem 2.4rem', borderRadius: '999px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1.1rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 25px rgba(249,115,22,0.35)', fontFamily: SANS }}>
         {role === 'tuteur' ? 'Accéder à mon dashboard' : 'Trouver un tuteur'} <ArrowRight size={20} />
       </motion.button>
       <motion.button whileHover={{ scale: 1.03, y: -2 }} onClick={onGoHome}
@@ -520,6 +548,15 @@ const StepSuccess = ({ role, prenom, onGoHome, onSuccess }) => (
       </motion.button>
     </div>
 
+    {/* Confetti dots */}
+    {['#F97316', '#FBBF24', '#F97316', '#FBBF24', '#F97316'].map((color, i) => (
+      <motion.div key={i}
+        initial={{ y: 0, x: 0, opacity: 1 }}
+        animate={{ y: [-20, -80 - i * 20], x: [(i - 2) * 40], opacity: [1, 1, 0] }}
+        transition={{ delay: 0.3 + i * 0.08, duration: 1.2, ease: 'easeOut' }}
+        style={{ position: 'absolute', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: color, top: '30%', left: `${30 + i * 10}%`, pointerEvents: 'none' }}
+      />
+    ))}
   </motion.div>
 );
 
@@ -615,40 +652,35 @@ export default function InscriptionPage({ onGoHome, onSuccess, onGoConnexion }) 
   const canNext = step === 1 ? !!role : true;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(320px, 5fr) 7fr', backgroundColor: C.surface, fontFamily: SANS }}>
-      <style>{` *, *::before, *::after { box-sizing: border-box; } @keyframes spin { to { transform: rotate(360deg); } }`}</style>
+    <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS, position: 'relative', overflow: 'hidden' }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; } @keyframes spin { to { transform: rotate(360deg); } }`}</style>
+      <GeoPatter />
 
-      {!isMobile && (
-        <aside style={{ position: 'sticky', top: 0, height: '100vh', backgroundImage: 'linear-gradient(180deg, rgba(6,26,77,0.55) 0%, rgba(6,26,77,0.15) 40%, rgba(6,26,77,0.85) 100%), url(/img/eleves-joie.webp)', backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '40px 44px', color: '#fff' }}>
-          <img src="/logo-white.png" alt="e-Tutorat" style={{ height: '52px', width: 'auto', alignSelf: 'flex-start', objectFit: 'contain' }} />
-          <div>
-            <h2 style={{ fontFamily: SERIF, fontSize: 'clamp(1.8rem, 2.6vw, 2.6rem)', lineHeight: 1.1, fontWeight: 700, margin: '0 0 14px', maxWidth: '16ch' }}>
-              Un tuteur pour chaque élève.
-            </h2>
-            <p style={{ fontSize: '1rem', lineHeight: 1.6, opacity: 0.9, margin: 0, maxWidth: '36ch' }}>
-              Inscription gratuite, tuteurs vérifiés, cours en ligne ou à domicile partout au Sénégal.
-            </p>
-          </div>
-        </aside>
-      )}
+      {/* Gold glow */}
+      <div style={{ position: 'absolute', top: '-15%', right: '-8%', width: '40vw', height: '40vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(251,191,36,0.18) 0%, transparent 70%)', filter: 'blur(60px)', zIndex: 0, pointerEvents: 'none' }} />
 
-      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', minWidth: 0 }}>
-        <header style={{ padding: isMobile ? '18px 20px' : '24px 48px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          {isMobile
-            ? <img src="/logo.png" alt="e-Tutorat" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
-            : <button onClick={onGoHome} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', color: C.muted, fontSize: '0.95rem', fontWeight: 600, fontFamily: SANS, padding: 0 }}>
-                <ArrowLeft size={18} /> Accueil
-              </button>}
-          <div style={{ fontSize: '0.92rem', color: C.light }}>
-            {!isMobile && 'Déjà inscrit ? '}
-            <button onClick={onGoConnexion} style={{ background: 'none', border: 'none', padding: 0, color: C.primary, fontWeight: 700, cursor: 'pointer', fontFamily: SANS, fontSize: 'inherit' }}>Se connecter</button>
-          </div>
-        </header>
+      {/* Header */}
+      <header style={{ position: 'relative', zIndex: 10, padding: '24px 5%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${C.accent}`, backgroundColor: 'rgba(255,253,245,0.8)', backdropFilter: 'blur(12px)' }}>
+        <button onClick={onGoHome} style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'none', border: 'none', cursor: 'pointer', color: C.muted, fontSize: isMobile ? '0.85rem' : '1rem', fontWeight: 600, fontFamily: SANS }}>
+          <ArrowLeft size={18} /> {!isMobile && 'Retour à l\'accueil'}
+        </button>
 
-        <main style={{ flex: 1, width: '100%', maxWidth: '600px', margin: '0 auto', padding: isMobile ? '12px 20px 56px' : '24px 48px 72px' }}>
-          {step < 5 && <Stepper step={step} />}
+        <img src="/logo.svg" alt="e-Tutorat" style={{ height: '44px', width: 'auto', objectFit: 'contain' }} />
 
-          <div>
+        <div style={{ fontSize: isMobile ? '0.82rem' : '0.95rem', color: C.light, fontFamily: SANS }}>
+          {!isMobile && 'Déjà inscrit ? '}
+          <span style={{ color: C.primary, fontWeight: 700, cursor: 'pointer' }} onClick={onGoConnexion}>{isMobile ? 'Connexion' : 'Se connecter'}</span>
+        </div>
+      </header>
+
+      {/* Main content */}
+      <main style={{ position: 'relative', zIndex: 5, maxWidth: '780px', margin: '0 auto', padding: isMobile ? '28px 16px 100px' : '60px 24px 100px' }}>
+
+        {step < 5 && <Stepper step={step} />}
+
+        <div style={{ backgroundColor: step < 5 ? C.surface : 'transparent', borderRadius: isMobile ? '20px' : '32px', padding: step < 5 ? (isMobile ? '28px 20px' : '52px 56px') : '0', boxShadow: step < 5 ? '0 8px 48px rgba(62,42,31,0.08)' : 'none', border: step < 5 ? `1px solid ${C.accent}` : 'none', position: 'relative', overflow: 'hidden' }}>
+          {step < 5 && <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: `linear-gradient(90deg, ${C.primary}, ${C.secondary})` }} />}
+
           <AnimatePresence mode="wait">
             {step === 1 && <Step1 key="s1" role={role} setRole={setRole} />}
             {step === 2 && <Step2 key="s2" data={info} set={setI} errors={errors} />}
@@ -665,20 +697,23 @@ export default function InscriptionPage({ onGoHome, onSuccess, onGoConnexion }) 
           {/* Erreur inscription */}
           {submitError && (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 18px', borderRadius: '14px', backgroundColor: '#FEF2F2', border: '1.5px solid #FECACA', marginTop: '20px' }}>
+              <span style={{ fontSize: '1.1rem' }}>⚠️</span>
               <span style={{ color: '#DC2626', fontSize: '0.9rem', fontWeight: 600, fontFamily: SANS }}>{submitError}</span>
             </div>
           )}
 
           {/* Navigation buttons */}
           {step < 4 && (
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '32px', paddingTop: '24px', borderTop: `1px solid ${C.border}` }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '28px', paddingTop: '28px', borderTop: `1px solid ${C.accent}` }}>
               <button onClick={back} disabled={step === 1}
-                style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 4px', border: 'none', backgroundColor: 'transparent', color: C.muted, fontSize: '1rem', fontWeight: 600, cursor: step === 1 ? 'default' : 'pointer', fontFamily: SANS, opacity: step === 1 ? 0 : 1 }}>
+                style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: '100px', border: `2px solid ${step === 1 ? C.border : C.primary}`, backgroundColor: 'transparent', color: step === 1 ? C.light : C.primary, fontSize: '1rem', fontWeight: 700, cursor: step === 1 ? 'default' : 'pointer', fontFamily: SANS, opacity: step === 1 ? 0.4 : 1 }}>
                 <ArrowLeft size={18} /> Précédent
               </button>
 
-              <button onClick={next} disabled={loading || !canNext}
-                style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 30px', borderRadius: '100px', border: 'none', backgroundColor: canNext && !loading ? C.primary : C.border, color: '#fff', fontSize: '1.02rem', fontWeight: 700, cursor: canNext && !loading ? 'pointer' : 'default', fontFamily: SANS, transition: 'background-color 0.2s' }}>
+              <div style={{ fontSize: '0.9rem', color: C.light, fontFamily: SANS }}>Étape {step} sur 4</div>
+
+              <motion.button onClick={next} disabled={loading} whileHover={canNext && !loading ? { scale: 1.03, y: -2 } : {}} whileTap={canNext && !loading ? { scale: 0.97 } : {}}
+                style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 32px', borderRadius: '100px', border: 'none', backgroundColor: canNext && !loading ? C.primary : C.border, color: '#fff', fontSize: '1.05rem', fontWeight: 700, cursor: canNext && !loading ? 'pointer' : 'default', boxShadow: canNext && !loading ? '0 10px 25px rgba(249,115,22,0.35)' : 'none', fontFamily: SANS, transition: 'all 0.2s' }}>
                 {step === 3 && loading
                   ? <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -688,11 +723,26 @@ export default function InscriptionPage({ onGoHome, onSuccess, onGoConnexion }) 
                     </div>
                   : <>{step === 3 ? 'Créer mon compte' : 'Continuer'} <ArrowRight size={20} /></>
                 }
-              </button>
+              </motion.button>
             </div>
           )}
+        </div>
+
+        {/* Trust badges */}
+        {step < 5 && (
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', marginTop: '28px', flexWrap: 'wrap' }}>
+            {['🔒 100% sécurisé', '✅ Inscription gratuite', '🇸🇳 Données hébergées au Sénégal'].map(b => (
+              <span key={b} style={{ fontSize: isMobile ? '0.82rem' : '0.9rem', color: C.light, fontFamily: SANS, fontWeight: 500, textAlign: 'center' }}>{b}</span>
+            ))}
           </div>
-        </main>
+        )}
+      </main>
+
+      {/* Bottom stripe */}
+      <div style={{ position: 'fixed', bottom: 0, left: 0, width: '100%', display: 'flex', height: '6px', zIndex: 20 }}>
+        <div style={{ flex: 1, backgroundColor: '#00853F' }} />
+        <div style={{ flex: 1, backgroundColor: '#FDEF42' }} />
+        <div style={{ flex: 1, backgroundColor: '#E31B23' }} />
       </div>
     </div>
   );

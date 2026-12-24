@@ -5,16 +5,16 @@ import { useState } from 'react';
 import useIsMobile from './useIsMobile';
 import { motion } from 'framer-motion';
 import api from './api';
-import { Mail, Lock, Eye, EyeOff, ArrowRight, ArrowLeft, X, CheckCircle, AlertCircle } from 'lucide-react';
+import { BookOpen, Mail, Lock, Eye, EyeOff, ArrowRight, ArrowLeft, X, CheckCircle, AlertCircle } from 'lucide-react';
 
 // ─── Design tokens partagés dans toute la page ────────────────────────────────
 const C = {
-  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
-  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
-  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8', error: '#DC2626',
+  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
+  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
+  muted: '#524036', light: '#6B7280', border: '#E9D5A0', error: '#DC2626',
 };
-const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
-const SANS = '"Figtree Variable", "Figtree", sans-serif';
+const SERIF = '"Playfair Display", serif';
+const SANS = '"Inter", sans-serif';
 
 // Styles d'input avec bordure rouge si le champ est en erreur
 const inputStyle = (err) => ({
@@ -23,6 +23,11 @@ const inputStyle = (err) => ({
   color: C.text, outline: 'none', fontFamily: SANS, width: '100%',
   boxSizing: 'border-box', transition: 'border-color 0.2s, box-shadow 0.2s',
 });
+
+// Motif géométrique décoratif en filigrane (losanges orange très transparents)
+const GeoPatter = () => (
+  <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.04, backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23F97316' fill-rule='evenodd'/%3E%3C/svg%3E")`, backgroundSize: '40px 40px' }} />
+);
 
 // Modal "mot de passe oublié" — saisie de l'email et envoi d'un lien de réinitialisation.
 // Affiche un message générique même si l'email n'existe pas (anti-énumération).
@@ -50,9 +55,9 @@ const ForgotModal = ({ onClose }) => {
   };
 
   return (
-    <div onClick={onClose} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(10,27,68,0.45)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+    <div onClick={onClose} style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(62,42,31,0.45)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
       <motion.div onClick={e => e.stopPropagation()} initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        style={{ backgroundColor: C.surface, borderRadius: '24px', padding: '40px', width: '100%', maxWidth: '420px', boxShadow: '0 24px 64px rgba(10,27,68,0.18)', position: 'relative' }}>
+        style={{ backgroundColor: C.surface, borderRadius: '24px', padding: '40px', width: '100%', maxWidth: '420px', boxShadow: '0 24px 64px rgba(62,42,31,0.18)', position: 'relative' }}>
         <button onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'none', border: 'none', cursor: 'pointer', color: C.light }}><X size={20} /></button>
 
         {sent ? (
@@ -107,7 +112,7 @@ const ForgotModal = ({ onClose }) => {
               </div>
 
               <motion.button type="submit" whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} disabled={loading}
-                style={{ padding: '14px', borderRadius: '12px', border: 'none', backgroundColor: loading ? C.border : C.primary, color: '#fff', fontSize: '1rem', fontWeight: 800, cursor: loading ? 'default' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: loading ? 'none' : '0 8px 20px rgba(11,63,191,0.3)', fontFamily: SANS }}>
+                style={{ padding: '14px', borderRadius: '12px', border: 'none', backgroundColor: loading ? C.border : C.primary, color: '#fff', fontSize: '1rem', fontWeight: 800, cursor: loading ? 'default' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: loading ? 'none' : '0 8px 20px rgba(249,115,22,0.3)', fontFamily: SANS }}>
                 {loading ? (
                   <><div style={{ width: '18px', height: '18px', border: '3px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} /> Envoi…</>
                 ) : (
@@ -144,7 +149,7 @@ export default function ConnexionPage({ onGoHome, onInscription, onSuccess }) {
   const [otpCountdown, setOtpCountdown] = useState(0);  // secondes restantes avant de pouvoir renvoyer
   const [verifyRequired, setVerifyRequired] = useState(false); // true si l'email n'est pas encore vérifié
 
-  const focus = e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = '0 0 0 3px rgba(11,63,191,0.12)'; };
+  const focus = e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = '0 0 0 3px rgba(249,115,22,0.12)'; };
   const blur = (err) => e => { e.target.style.borderColor = err ? C.error : C.border; e.target.style.boxShadow = 'none'; };
 
   // ─── Gestion du compteur OTP ──────────────────────────────────────────────────
@@ -215,47 +220,55 @@ export default function ConnexionPage({ onGoHome, onInscription, onSuccess }) {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', fontFamily: SANS, backgroundColor: C.surface }}>
-      <style>{` *, *::before, *::after { box-sizing: border-box; }`}</style>
+    <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS, position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; }`}</style>
+      <GeoPatter />
+      <div style={{ position: 'absolute', top: '-15%', left: '-8%', width: '40vw', height: '40vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(251,191,36,0.18) 0%, transparent 70%)', filter: 'blur(60px)', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', bottom: '-10%', right: '-5%', width: '30vw', height: '30vw', borderRadius: '50%', background: 'radial-gradient(circle, rgba(249,115,22,0.1) 0%, transparent 70%)', filter: 'blur(50px)', pointerEvents: 'none' }} />
 
-      {/* Panneau photo (desktop) */}
-      {!isMobile && (
-        <aside style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#061A4D', display: 'flex', alignItems: 'flex-end' }}>
-          <img src="/img/classe-uniformes.webp" alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgba(6,26,77,0.92) 0%, rgba(6,26,77,0.35) 55%, rgba(6,26,77,0.55) 100%)' }} />
-          <img src="/logo-white.png" alt="e-Tutorat" onClick={onGoHome} style={{ position: 'absolute', top: 40, left: 48, height: 64, width: 'auto', cursor: 'pointer' }} />
-          <div style={{ position: 'relative', padding: '0 48px 56px', maxWidth: 560 }}>
-            <p style={{ fontFamily: SERIF, fontWeight: 700, fontSize: '2.4rem', lineHeight: 1.1, letterSpacing: '-0.02em', color: '#fff', margin: 0 }}>
-              Retrouvez vos tuteurs et vos élèves là où vous les avez laissés.
-            </p>
-          </div>
-        </aside>
-      )}
-
-      <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', backgroundColor: C.surface }}>
-      <header style={{ padding: isMobile ? '18px 5%' : '28px 48px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      {/* Header */}
+      <header style={{ padding: '24px 5%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative', zIndex: 10 }}>
         <button onClick={onGoHome} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: C.muted, fontSize: '1rem', fontWeight: 600, fontFamily: SANS }}>
           <ArrowLeft size={20} /> Accueil
         </button>
-        {isMobile && <img src="/logo.png" alt="e-Tutorat" style={{ height: '40px', width: 'auto' }} />}
-        <div style={{ fontSize: isMobile ? '0.85rem' : '0.95rem', color: C.light }}>
+        <img src="/logo.svg" alt="e-Tutorat" style={{ height: '44px', width: 'auto', objectFit: 'contain' }} />
+        <div style={{ fontSize: isMobile ? '0.82rem' : '0.95rem', color: C.light }}>
           {!isMobile && 'Pas encore inscrit ? '}
-          <span onClick={onInscription} style={{ color: C.primary, fontWeight: 700, cursor: 'pointer' }}>S'inscrire</span>
+          <span onClick={onInscription} style={{ color: C.primary, fontWeight: 700, cursor: 'pointer' }}>{isMobile ? 'S\'inscrire' : 'S\'inscrire'}</span>
         </div>
       </header>
 
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: isMobile ? '16px 5% 48px' : '16px 48px 64px' }}>
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
-          style={{ width: '100%', maxWidth: '420px' }}>
+      {/* Main */}
+      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px 80px', position: 'relative', zIndex: 5 }}>
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
+          style={{ width: '100%', maxWidth: '480px' }}>
 
-          <div style={{ position: 'relative' }}>
-            <div style={{ marginBottom: '32px' }}>
-              <h1 style={{ fontFamily: SERIF, fontSize: isMobile ? '2rem' : '2.6rem', color: C.text, margin: '0 0 10px', fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1.05 }}>
-                Connexion
+          {/* Card */}
+          <div style={{ backgroundColor: C.surface, borderRadius: isMobile ? '20px' : '32px', padding: isMobile ? '32px 20px' : '52px 48px', boxShadow: '0 8px 48px rgba(62,42,31,0.08)', border: `1px solid ${C.accent}`, position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: `linear-gradient(90deg, ${C.primary}, ${C.secondary})` }} />
+
+            <div style={{ textAlign: 'center', marginBottom: '36px' }}>
+              <div style={{ width: '64px', height: '64px', borderRadius: '20px', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px', boxShadow: '0 8px 20px rgba(249,115,22,0.18)' }}>
+                <BookOpen size={32} color={C.primary} />
+              </div>
+              <h1 style={{ fontFamily: SERIF, fontSize: isMobile ? '1.8rem' : '2.2rem', color: C.text, margin: '0 0 8px', fontWeight: 700 }}>
+                Bon retour <span style={{ color: C.primary, fontStyle: 'italic' }}>!</span>
               </h1>
               <p style={{ color: C.muted, fontSize: '1.05rem', margin: 0, lineHeight: 1.5 }}>
-                Accédez à votre espace e-Tutorat.
+                Connectez-vous à votre espace e-Tutorat.
               </p>
+            </div>
+
+            {/* Bouton Google désactivé — OAuth non implémenté, affiché pour signaler la future fonctionnalité */}
+            <div style={{ width: '100%', padding: '14px', borderRadius: '14px', border: `2px solid ${C.border}`, background: '#F9FAFB', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', fontSize: '1rem', fontWeight: 600, color: C.light, fontFamily: SANS, marginBottom: '24px', opacity: 0.6, cursor: 'not-allowed', position: 'relative' }}>
+              <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.6 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.2 6.5 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.6-8 19.6-20 0-1.3-.1-2.7-.4-4z" /><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 16 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.2 6.5 29.4 4 24 4c-7.7 0-14.4 4.4-17.7 10.7z" /><path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.9 13.5-5l-6.2-5.2C29.5 35.6 26.9 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.6 39.6 16.3 44 24 44z" /><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.9 2.7-2.7 4.9-5.1 6.4l6.2 5.2C40.4 36.5 44 30.7 44 24c0-1.3-.1-2.7-.4-4z" /></svg>
+              Google — Bientôt disponible
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '24px' }}>
+              <div style={{ flex: 1, height: '1px', backgroundColor: C.border }} />
+              <span style={{ fontSize: '0.85rem', color: C.light, fontWeight: 500 }}>ou par email</span>
+              <div style={{ flex: 1, height: '1px', backgroundColor: C.border }} />
             </div>
 
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
@@ -304,7 +317,7 @@ export default function ConnexionPage({ onGoHome, onInscription, onSuccess }) {
               {/* Submit */}
               <motion.button type="submit" whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}
                 disabled={loading}
-                style={{ padding: '16px', borderRadius: '14px', border: 'none', backgroundColor: loading ? C.border : C.primary, color: '#fff', fontSize: '1.1rem', fontWeight: 800, cursor: loading ? 'default' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: loading ? 'none' : '0 10px 25px rgba(11,63,191,0.35)', fontFamily: SANS, transition: 'all 0.2s', marginTop: '4px' }}>
+                style={{ padding: '16px', borderRadius: '14px', border: 'none', backgroundColor: loading ? C.border : C.primary, color: '#fff', fontSize: '1.1rem', fontWeight: 800, cursor: loading ? 'default' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: loading ? 'none' : '0 10px 25px rgba(249,115,22,0.35)', fontFamily: SANS, transition: 'all 0.2s', marginTop: '4px' }}>
                 {loading ? (
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -334,11 +347,11 @@ export default function ConnexionPage({ onGoHome, onInscription, onSuccess }) {
               </button>
             ) : (
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-                style={{ marginTop: '16px', padding: '20px', borderRadius: '16px', border: `2px solid ${C.primary}`, background: '#EEF4FF' }}>
+                style={{ marginTop: '16px', padding: '20px', borderRadius: '16px', border: `2px solid ${C.primary}`, background: '#FFF7ED' }}>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
                   <span style={{ fontWeight: 800, fontSize: '0.95rem', color: C.text }}>
-                    {otpSent ? (verifyRequired ? 'Vérifiez votre email' : 'Entrez votre code') : 'Connexion par code email'}
+                    {otpSent ? (verifyRequired ? '🔐 Vérifiez votre email' : '🔢 Entrez votre code') : '📧 Connexion par code email'}
                   </span>
                   <button onClick={() => { setOtpMode(false); setOtpSent(false); setOtpCode(''); setOtpError(''); setVerifyRequired(false); }}
                     style={{ background: 'none', border: 'none', cursor: 'pointer', color: C.light }}>
@@ -392,18 +405,22 @@ export default function ConnexionPage({ onGoHome, onInscription, onSuccess }) {
             )}
           </div>
 
-          <p style={{ textAlign: 'left', marginTop: '28px', color: C.muted, fontSize: '1rem' }}>
+          <p style={{ textAlign: 'center', marginTop: '24px', color: C.muted, fontSize: '1rem' }}>
             Pas encore de compte ?{' '}
             <span onClick={onInscription} style={{ color: C.primary, fontWeight: 700, cursor: 'pointer' }}>
-              Créer un compte gratuit
+              Créer un compte gratuit →
             </span>
           </p>
         </motion.div>
       </main>
 
-      </div>
-
       {forgotOpen && <ForgotModal onClose={() => setForgotOpen(false)} />}
+
+      <div style={{ position: 'fixed', bottom: 0, left: 0, width: '100%', display: 'flex', height: '6px', zIndex: 20 }}>
+        <div style={{ flex: 1, backgroundColor: '#00853F' }} />
+        <div style={{ flex: 1, backgroundColor: '#FDEF42' }} />
+        <div style={{ flex: 1, backgroundColor: '#E31B23' }} />
+      </div>
 
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>

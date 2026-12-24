@@ -13,12 +13,12 @@ import {
 } from 'lucide-react';
 
 const C = {
-  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
-  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
-  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8', error: '#DC2626',
+  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
+  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
+  muted: '#524036', light: '#6B7280', border: '#E9D5A0', error: '#DC2626',
 };
-const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
-const SANS = '"Figtree Variable", "Figtree", sans-serif';
+const SERIF = '"Playfair Display", serif';
+const SANS = '"Inter", sans-serif';
 
 // Normalise et complète un objet tuteur avec des valeurs par défaut.
 // Les disponibilités sont une grille 7 jours × 7 plages horaires (booléens).
@@ -102,17 +102,17 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(10,27,68,0.5)', backdropFilter: 'blur(6px)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}
+      style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(62,42,31,0.5)', backdropFilter: 'blur(6px)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}
       onClick={e => e.target === e.currentTarget && onClose()}>
       <motion.div initial={{ opacity: 0, scale: 0.92, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.92 }}
         transition={{ duration: 0.35, ease: 'backOut' }}
-        style={{ backgroundColor: C.surface, borderRadius: '28px', width: '100%', maxWidth: '560px', maxHeight: '90vh', overflow: 'auto', boxShadow: '0 32px 80px rgba(10,27,68,0.2)', position: 'relative' }}>
+        style={{ backgroundColor: C.surface, borderRadius: '28px', width: '100%', maxWidth: '560px', maxHeight: '90vh', overflow: 'auto', boxShadow: '0 32px 80px rgba(62,42,31,0.2)', position: 'relative' }}>
 
         {/* Header */}
         <div style={{ position: 'sticky', top: 0, backgroundColor: C.surface, zIndex: 10, padding: '20px 24px 0', borderBottom: `1px solid ${C.accent}` }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
             <div>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: C.primary, marginBottom: '4px' }}>Demande de suivi</div>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, letterSpacing: '2px', textTransform: 'uppercase', color: C.primary, marginBottom: '4px' }}>Demande de suivi</div>
               <h2 style={{ fontFamily: SERIF, fontSize: '1.6rem', color: C.text, margin: 0, fontWeight: 700 }}>{tuteur.prenom} {tuteur.nom}</h2>
             </div>
             <button onClick={onClose} style={{ background: '#F3F4F6', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0 }}>
@@ -183,7 +183,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <motion.button onClick={() => setStep(2)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-                    style={{ padding: '13px 28px', borderRadius: '100px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 8px 20px rgba(11,63,191,0.3)', fontFamily: SANS }}>
+                    style={{ padding: '13px 28px', borderRadius: '100px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 8px 20px rgba(249,115,22,0.3)', fontFamily: SANS }}>
                     Continuer <ChevronRight size={18} />
                   </motion.button>
                 </div>
@@ -225,7 +225,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
                                       style={{
                                         height: '32px', borderRadius: '8px',
                                         backgroundColor: sel ? C.primary : avail ? C.accent : '#F3F4F6',
-                                        border: `1.5px solid ${sel ? C.primary : avail ? 'rgba(11,63,191,0.35)' : '#E5E7EB'}`,
+                                        border: `1.5px solid ${sel ? C.primary : avail ? 'rgba(249,115,22,0.35)' : '#E5E7EB'}`,
                                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                                         cursor: avail ? 'pointer' : 'default',
                                         transition: 'all 0.15s',
@@ -245,7 +245,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
                     <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
                       {[
                         { bg: C.primary, label: 'Sélectionné', border: C.primary },
-                        { bg: C.accent, label: 'Disponible', border: 'rgba(11,63,191,0.35)' },
+                        { bg: C.accent, label: 'Disponible', border: 'rgba(249,115,22,0.35)' },
                         { bg: '#F3F4F6', label: 'Indisponible', border: '#E5E7EB' },
                       ].map(({ bg, label, border }) => (
                         <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -315,7 +315,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
                   <button onClick={() => setStep(1)} style={{ background: 'none', border: 'none', color: C.muted, fontSize: '0.95rem', fontWeight: 600, cursor: 'pointer', fontFamily: SANS }}>← Retour</button>
                   <motion.button onClick={() => canProceedStep2 && setStep(3)}
                     whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-                    style={{ padding: '13px 28px', borderRadius: '100px', border: 'none', backgroundColor: canProceedStep2 ? C.primary : C.border, color: '#fff', fontSize: '1rem', fontWeight: 700, cursor: canProceedStep2 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: canProceedStep2 ? '0 8px 20px rgba(11,63,191,0.3)' : 'none', fontFamily: SANS }}>
+                    style={{ padding: '13px 28px', borderRadius: '100px', border: 'none', backgroundColor: canProceedStep2 ? C.primary : C.border, color: '#fff', fontSize: '1rem', fontWeight: 700, cursor: canProceedStep2 ? 'pointer' : 'default', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: canProceedStep2 ? '0 8px 20px rgba(249,115,22,0.3)' : 'none', fontFamily: SANS }}>
                     Vérifier <ChevronRight size={18} />
                   </motion.button>
                 </div>
@@ -340,7 +340,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
                       ? { label: 'Créneaux souhaités', value: selectedSlots.map(s => `${s.jour.slice(0,3)} ${DISPO_HEURES[s.hi]}`).join(', ') || '—' }
                       : { label: 'Planning souhaité', value: `${jours.join(', ')} — ${plages.join(', ')}` },
                   ].map(({ label, value }) => (
-                    <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: `1px solid rgba(11,63,191,0.1)` }}>
+                    <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: `1px solid rgba(249,115,22,0.1)` }}>
                       <span style={{ color: C.muted, fontSize: '0.9rem', fontFamily: SANS }}>{label}</span>
                       <span style={{ fontWeight: 700, color: C.text, fontSize: '0.9rem', fontFamily: SANS, textAlign: 'right', maxWidth: '55%' }}>{value}</span>
                     </div>
@@ -352,7 +352,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
                   <textarea value={message} onChange={e => setMessage(e.target.value)} rows={3}
                     placeholder="Ex : Mon fils est en Terminale S, il a besoin d'aide en trigonométrie…"
                     style={{ width: '100%', padding: '12px 16px', borderRadius: '14px', border: `2px solid ${C.border}`, fontSize: '0.95rem', color: C.text, fontFamily: SANS, resize: 'vertical', outline: 'none', lineHeight: 1.6, boxSizing: 'border-box' }}
-                    onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = '0 0 0 3px rgba(11,63,191,0.1)'; }}
+                    onFocus={e => { e.target.style.borderColor = C.primary; e.target.style.boxShadow = '0 0 0 3px rgba(249,115,22,0.1)'; }}
                     onBlur={e => { e.target.style.borderColor = C.border; e.target.style.boxShadow = 'none'; }} />
                 </div>
 
@@ -366,7 +366,7 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <button onClick={() => setStep(2)} style={{ background: 'none', border: 'none', color: C.muted, fontSize: '0.95rem', fontWeight: 600, cursor: 'pointer', fontFamily: SANS }}>← Retour</button>
                   <motion.button onClick={() => onConfirm({ matiere, mode, duree, selectedSlots, jours, plages, message })} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
-                    style={{ padding: '14px 32px', borderRadius: '100px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1.05rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(11,63,191,0.35)', fontFamily: SANS }}>
+                    style={{ padding: '14px 32px', borderRadius: '100px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1.05rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(249,115,22,0.35)', fontFamily: SANS }}>
                     <CheckCircle2 size={20} /> Envoyer la demande
                   </motion.button>
                 </div>
@@ -382,10 +382,10 @@ const ModalReservation = ({ tuteur, onClose, onConfirm, initSlots = [] }) => {
 // ─── TOAST SUCCESS ────────────────────────────────────────────────────────────
 const Toast = ({ onClose }) => (
   <motion.div initial={{ opacity: 0, y: 60, x: '-50%' }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 60 }}
-    style={{ position: 'fixed', bottom: '100px', left: '50%', transform: 'translateX(-50%)', backgroundColor: C.text, color: '#F5F8FF', padding: '14px 20px', borderRadius: '20px', boxShadow: '0 20px 50px rgba(10,27,68,0.3)', display: 'flex', alignItems: 'center', gap: '10px', zIndex: 300, fontFamily: SANS, maxWidth: '90vw', width: 'max-content' }}>
+    style={{ position: 'fixed', bottom: '100px', left: '50%', transform: 'translateX(-50%)', backgroundColor: C.text, color: '#FFFDF5', padding: '14px 20px', borderRadius: '20px', boxShadow: '0 20px 50px rgba(62,42,31,0.3)', display: 'flex', alignItems: 'center', gap: '10px', zIndex: 300, fontFamily: SANS, maxWidth: '90vw', width: 'max-content' }}>
     <CheckCircle2 size={20} color={C.secondary} style={{ flexShrink: 0 }} />
-    <span style={{ fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.4 }}>Demande envoyée ! Le tuteur vous contactera.</span>
-    <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(245,248,255,0.5)', cursor: 'pointer', padding: '2px', flexShrink: 0 }}><X size={14} /></button>
+    <span style={{ fontWeight: 700, fontSize: '0.9rem', lineHeight: 1.4 }}>Demande envoyée ! Le tuteur vous contactera. 🎉</span>
+    <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,253,245,0.5)', cursor: 'pointer', padding: '2px', flexShrink: 0 }}><X size={14} /></button>
   </motion.div>
 );
 
@@ -531,10 +531,10 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS }}>
-      <style>{` *, *::before, *::after { box-sizing: border-box; }`}</style>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; }`}</style>
 
       {/* Navbar */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(245,248,255,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.accent}`, padding: '0 5%' }}>
+      <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(255,253,245,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.accent}`, padding: '0 5%' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto', height: '68px', display: 'flex', alignItems: 'center', gap: '20px' }}>
           <nav aria-label="breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0, fontFamily: SANS }}>
             <button onClick={onGoHome} style={{ background: 'none', border: 'none', cursor: 'pointer', color: C.muted, fontSize: '0.88rem', fontWeight: 600, padding: 0 }}>Accueil</button>
@@ -543,7 +543,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
             <span style={{ color: C.light, fontSize: '0.85rem' }}>›</span>
             <span style={{ color: C.text, fontSize: '0.88rem', fontWeight: 700, maxWidth: isMobile ? '120px' : '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{tuteur.prenom} {tuteur.nom}</span>
           </nav>
-          <img src="/logo.png" alt="e-Tutorat" style={{ height: '38px', width: 'auto', objectFit: 'contain' }} />
+          <img src="/logo.svg" alt="e-Tutorat" style={{ height: '38px', width: 'auto', objectFit: 'contain' }} />
           <div style={{ marginLeft: 'auto', display: 'flex', gap: '8px' }}>
             <button onClick={toggleFav}
               style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: isMobile ? '8px' : '8px 16px', borderRadius: '100px', border: `1.5px solid ${fav ? C.primary : C.border}`, backgroundColor: fav ? C.accent : 'transparent', color: fav ? C.primary : C.light, fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer', fontFamily: SANS }}>
@@ -563,13 +563,14 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
         {/* ── COLONNE GAUCHE ── */}
         <div>
           {/* Hero card */}
-          <div style={{ backgroundColor: C.surface, borderRadius: '28px', padding: isMobile ? '20px 16px' : '36px', border: `1px solid ${C.accent}`, boxShadow: '0 8px 32px rgba(10,27,68,0.07)', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
-  
+          <div style={{ backgroundColor: C.surface, borderRadius: '28px', padding: isMobile ? '20px 16px' : '36px', border: `1px solid ${C.accent}`, boxShadow: '0 8px 32px rgba(62,42,31,0.07)', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: '5px', background: `linear-gradient(90deg, ${C.primary}, ${C.secondary})` }} />
+
             <div style={{ display: 'flex', gap: isMobile ? '16px' : '28px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
               {/* Avatar */}
               <div style={{ position: 'relative', flexShrink: 0 }}>
-                <div style={{ width: isMobile ? '80px' : '100px', height: isMobile ? '80px' : '100px', borderRadius: '50%', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '40px' : '52px', boxShadow: `0 8px 24px rgba(11,63,191,0.15)`, overflow: 'hidden' }}>
-                  {tuteur.photo ? <img src={tuteur.photo} alt={tuteur.prenom} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span style={{ fontFamily: SERIF, fontWeight: 700, color: C.primary, fontSize: isMobile ? '1.8rem' : '2.2rem' }}>{`${(tuteur.prenom || '')[0] || ''}${(tuteur.nom || '')[0] || ''}`.toUpperCase()}</span>}
+                <div style={{ width: isMobile ? '80px' : '100px', height: isMobile ? '80px' : '100px', borderRadius: '28px', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: isMobile ? '40px' : '52px', boxShadow: `0 8px 24px rgba(249,115,22,0.15)`, overflow: 'hidden' }}>
+                  {tuteur.photo ? <img src={tuteur.photo} alt={tuteur.prenom} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : '👨🏾‍🏫'}
                 </div>
                 {tuteur.online && (
                   <div style={{ position: 'absolute', bottom: '6px', right: '6px', width: '18px', height: '18px', borderRadius: '50%', backgroundColor: '#22C55E', border: '3px solid white', boxShadow: '0 0 8px rgba(34,197,94,0.5)' }} />
@@ -613,14 +614,14 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
                 <div key={label} style={{ textAlign: 'center', padding: '16px', backgroundColor: C.accent, borderRadius: '16px' }}>
                   <Icon size={20} color={C.primary} style={{ marginBottom: '6px' }} />
                   <div style={{ fontWeight: 900, fontSize: '1.2rem', color: C.text }}>{value}</div>
-                  <div style={{ fontSize: '0.78rem', color: C.light, fontWeight: 600 }}>{label}</div>
+                  <div style={{ fontSize: '0.78rem', color: C.light, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.5px' }}>{label}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Tabs */}
-          <div style={{ backgroundColor: C.surface, borderRadius: '28px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 20px rgba(10,27,68,0.05)', overflow: 'hidden' }}>
+          <div style={{ backgroundColor: C.surface, borderRadius: '28px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 20px rgba(62,42,31,0.05)', overflow: 'hidden' }}>
             <div style={{ display: 'flex', borderBottom: `1px solid ${C.accent}`, overflowX: 'auto', paddingLeft: '8px' }}>
               <Tab label="À propos" active={tab === 'apropos'} onClick={() => setTab('apropos')} />
               <Tab label="Avis" active={tab === 'avis'} onClick={() => setTab('avis')} count={nbAvis} />
@@ -711,6 +712,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
                       <div style={{ textAlign: 'center', padding: '40px', color: C.light, fontFamily: SANS }}>Chargement…</div>
                     ) : reviews.length === 0 ? (
                       <div style={{ textAlign: 'center', padding: '48px 20px', color: C.light, fontFamily: SANS }}>
+                        <div style={{ fontSize: '2.5rem', marginBottom: '12px' }}>⭐</div>
                         <p style={{ margin: 0, fontSize: '1rem' }}>Aucun avis pour le moment.</p>
                         <p style={{ margin: '6px 0 0', fontSize: '0.85rem' }}>Les avis apparaîtront après les premières séances.</p>
                       </div>
@@ -749,7 +751,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '10px' }}>
                                 <div style={{ display: 'flex', gap: '14px', alignItems: 'center' }}>
                                   <div style={{ width: '44px', height: '44px', borderRadius: '14px', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', overflow: 'hidden', flexShrink: 0 }}>
-                                    {r.eleve.photo ? <img src={r.eleve.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span style={{ fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{`${(r.eleve.prenom || '')[0] || ''}${(r.eleve.nom || '')[0] || ''}`.toUpperCase()}</span>}
+                                    {r.eleve.photo ? <img src={r.eleve.photo} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : '🎓'}
                                   </div>
                                   <div>
                                     <div style={{ fontWeight: 700, color: C.text }}>{nom}</div>
@@ -775,6 +777,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
                   <motion.div key="dispo" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
                     {Object.values(tuteur.disponibilites).every(slots => slots.every(s => !s)) ? (
                       <div style={{ textAlign: 'center', padding: '40px 20px', color: C.light, fontFamily: SANS }}>
+                        <div style={{ fontSize: '2rem', marginBottom: '10px' }}>🗓️</div>
                         <p style={{ margin: 0, fontSize: '0.95rem' }}>Ce tuteur n'a pas encore renseigné ses disponibilités.</p>
                         <p style={{ margin: '6px 0 0', fontSize: '0.85rem' }}>Contactez-le directement pour convenir d'un créneau.</p>
                       </div>
@@ -806,7 +809,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
                                         setModalInitSlots([{ jour, hi }]);
                                         setModal(true);
                                       }}
-                                      style={{ height: '36px', borderRadius: '10px', backgroundColor: avail ? C.accent : '#F3F4F6', border: `1.5px solid ${avail ? 'rgba(11,63,191,0.3)' : '#E5E7EB'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: avail ? 'pointer' : 'default', transition: 'background 0.15s' }}
+                                      style={{ height: '36px', borderRadius: '10px', backgroundColor: avail ? C.accent : '#F3F4F6', border: `1.5px solid ${avail ? 'rgba(249,115,22,0.3)' : '#E5E7EB'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: avail ? 'pointer' : 'default', transition: 'background 0.15s' }}
                                       title={avail ? `Réserver ${jour} ${h}` : ''}
                                     >
                                       {avail && <Check size={14} color={C.primary} />}
@@ -821,7 +824,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
                     </div>
                     <div style={{ display: 'flex', gap: '16px', marginTop: '16px', flexWrap: 'wrap' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <div style={{ width: '16px', height: '16px', borderRadius: '4px', backgroundColor: C.accent, border: `1.5px solid rgba(11,63,191,0.3)` }} />
+                        <div style={{ width: '16px', height: '16px', borderRadius: '4px', backgroundColor: C.accent, border: `1.5px solid rgba(249,115,22,0.3)` }} />
                         <span style={{ fontSize: '0.85rem', color: C.muted, fontFamily: SANS }}>Disponible — cliquer pour réserver</span>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -842,7 +845,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
         <div style={{ position: isMobile ? 'static' : 'sticky', top: '88px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
           {/* Booking card */}
-          <div style={{ backgroundColor: C.surface, borderRadius: '24px', padding: isMobile ? '20px 16px' : '28px', border: `1px solid ${C.accent}`, boxShadow: '0 8px 32px rgba(10,27,68,0.08)' }}>
+          <div style={{ backgroundColor: C.surface, borderRadius: '24px', padding: isMobile ? '20px 16px' : '28px', border: `1px solid ${C.accent}`, boxShadow: '0 8px 32px rgba(62,42,31,0.08)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
                 <span style={{ fontWeight: 900, fontSize: '1.8rem', color: C.text }}>{tuteur.tarif.toLocaleString('fr-FR')}</span>
@@ -868,7 +871,7 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
 
             {!isMobile && (
               <motion.button onClick={() => { if (!currentUser) { onNeedAuth?.(); return; } setModalInitSlots([]); setModal(true); }} whileHover={{ scale: 1.02, y: -2 }} whileTap={{ scale: 0.98 }}
-                style={{ width: '100%', padding: '16px', borderRadius: '14px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(11,63,191,0.35)', fontFamily: SANS }}>
+                style={{ width: '100%', padding: '16px', borderRadius: '14px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', boxShadow: '0 10px 28px rgba(249,115,22,0.35)', fontFamily: SANS }}>
                 <Calendar size={20} /> Demander un suivi
               </motion.button>
             )}
@@ -889,13 +892,13 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
 
       {/* CTA sticky mobile */}
       {isMobile && (
-        <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, padding: '12px 16px', backgroundColor: C.surface, borderTop: `1px solid ${C.accent}`, boxShadow: '0 -4px 20px rgba(10,27,68,0.1)', zIndex: 90, display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, padding: '12px 16px', backgroundColor: C.surface, borderTop: `1px solid ${C.accent}`, boxShadow: '0 -4px 20px rgba(62,42,31,0.1)', zIndex: 90, display: 'flex', alignItems: 'center', gap: '12px' }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 900, fontSize: '1.2rem', color: C.text }}>{tuteur.tarif.toLocaleString('fr-FR')} <span style={{ fontWeight: 500, fontSize: '0.85rem', color: C.light }}>FCFA/h</span></div>
             <div style={{ fontSize: '0.78rem', color: C.light }}>Répond en {tuteur.delaiReponse}</div>
           </div>
           <motion.button onClick={() => { if (!currentUser) { onNeedAuth?.(); return; } setModalInitSlots([]); setModal(true); }} whileTap={{ scale: 0.97 }}
-            style={{ padding: '14px 24px', borderRadius: '14px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 6px 20px rgba(11,63,191,0.35)', fontFamily: SANS }}>
+            style={{ padding: '14px 24px', borderRadius: '14px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '1rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 6px 20px rgba(249,115,22,0.35)', fontFamily: SANS }}>
             <Calendar size={18} /> Demander un suivi
           </motion.button>
         </div>
@@ -911,6 +914,11 @@ export default function ProfilTuteurPage({ tuteurBase, onBack, onGoTuteurs, onGo
         {toast && <Toast onClose={() => setToast(false)} />}
       </AnimatePresence>
 
+      <div style={{ display: 'flex', height: '6px' }}>
+        <div style={{ flex: 1, backgroundColor: '#00853F' }} />
+        <div style={{ flex: 1, backgroundColor: '#FDEF42' }} />
+        <div style={{ flex: 1, backgroundColor: '#E31B23' }} />
+      </div>
     </div>
   );
 }
@@ -924,7 +932,7 @@ const Section = ({ title, children, last }) => (
 );
 
 const Tag = ({ children, primary }) => (
-  <span style={{ padding: '7px 14px', borderRadius: '100px', fontSize: '0.88rem', fontWeight: 600, backgroundColor: primary ? C.accent : '#F3F4F6', color: primary ? C.primary : C.muted, border: `1.5px solid ${primary ? 'rgba(11,63,191,0.3)' : '#E5E7EB'}` }}>
+  <span style={{ padding: '7px 14px', borderRadius: '100px', fontSize: '0.88rem', fontWeight: 600, backgroundColor: primary ? C.accent : '#F3F4F6', color: primary ? C.primary : C.muted, border: `1.5px solid ${primary ? 'rgba(249,115,22,0.3)' : '#E5E7EB'}` }}>
     {children}
   </span>
 );

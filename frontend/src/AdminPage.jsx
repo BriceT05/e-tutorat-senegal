@@ -13,12 +13,12 @@ import {
 } from 'lucide-react';
 
 const C = {
-  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
-  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
-  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8',
+  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
+  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
+  muted: '#524036', light: '#6B7280', border: '#E9D5A0',
 };
-const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
-const SANS  = '"Figtree Variable", "Figtree", sans-serif';
+const SERIF = '"Playfair Display", serif';
+const SANS  = '"Inter", sans-serif';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -39,9 +39,9 @@ const RoleBadge = ({ role }) => {
 
 const StatusBadge = ({ status }) => {
   const map = {
-    CONFIRMEE:  { bg: '#DCFCE7', color: '#166534', label: 'Confirmée'  },
-    EN_ATTENTE: { bg: '#FEF3C7', color: '#B45309',  label: 'En attente' },
-    REFUSEE:    { bg: '#FEE2E2', color: '#991B1B',  label: 'Refusée'   },
+    CONFIRMEE:  { bg: '#DCFCE7', color: '#166534', label: '✓ Confirmée'  },
+    EN_ATTENTE: { bg: '#FEF3C7', color: '#B45309',  label: '⏳ En attente' },
+    REFUSEE:    { bg: '#FEE2E2', color: '#991B1B',  label: '✕ Refusée'   },
   };
   const s = map[status] || map.EN_ATTENTE;
   return (
@@ -52,7 +52,7 @@ const StatusBadge = ({ status }) => {
 };
 
 const StatCard = ({ icon: Icon, value, label, color = C.primary, sub }) => (
-  <div style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '22px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(10,27,68,0.05)' }}>
+  <div style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '22px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(62,42,31,0.05)' }}>
     <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: `${color}18`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
       <Icon size={22} color={color} />
     </div>
@@ -96,10 +96,10 @@ const ConfirmModal = ({ message, onConfirm, onCancel }) => (
   <AnimatePresence>
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       onClick={onCancel}
-      style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(10,27,68,0.45)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+      style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(62,42,31,0.45)', zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
       <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
         onClick={e => e.stopPropagation()}
-        style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '32px', maxWidth: '400px', width: '100%', boxShadow: '0 24px 64px rgba(10,27,68,0.18)' }}>
+        style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '32px', maxWidth: '400px', width: '100%', boxShadow: '0 24px 64px rgba(62,42,31,0.18)' }}>
         <div style={{ width: '48px', height: '48px', borderRadius: '14px', backgroundColor: '#FEE2E2', display: 'grid', placeItems: 'center', margin: '0 auto 16px' }}>
           <Trash2 size={22} color="#DC2626" />
         </div>
@@ -286,7 +286,8 @@ const AdminUsers = ({ currentAdminId }) => {
           <div style={{ padding: '48px', textAlign: 'center', color: C.light, fontFamily: SANS }}>Chargement…</div>
         ) : users.length === 0 ? (
           <div style={{ padding: '48px', textAlign: 'center', color: C.light, fontFamily: SANS }}>
-                        Aucun utilisateur trouvé.
+            <div style={{ fontSize: '2rem', marginBottom: '8px' }}>👤</div>
+            Aucun utilisateur trouvé.
           </div>
         ) : users.map((u, i) => (
           <div key={u.id} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 20px', borderBottom: i < users.length - 1 ? `1px solid ${C.accent}` : 'none' }}>
@@ -294,7 +295,7 @@ const AdminUsers = ({ currentAdminId }) => {
             <div style={{ width: '40px', height: '40px', borderRadius: '12px', overflow: 'hidden', backgroundColor: C.accent, display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '18px' }}>
               {u.photo
                 ? <img src={u.photo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                : `${(u.prenom || '')[0] || ''}${(u.nom || '')[0] || ''}`.toUpperCase()}
+                : (u.role === 'TUTEUR' ? '👨🏾‍🏫' : u.role === 'ADMIN' ? '🛡️' : '🎓')}
             </div>
 
             {/* Infos */}
@@ -397,7 +398,8 @@ const AdminRequests = () => {
           <div style={{ padding: '48px', textAlign: 'center', color: C.light, fontFamily: SANS }}>Chargement…</div>
         ) : requests.length === 0 ? (
           <div style={{ padding: '48px', textAlign: 'center', color: C.light, fontFamily: SANS }}>
-                        Aucune demande trouvée.
+            <div style={{ fontSize: '2rem', marginBottom: '8px' }}>📋</div>
+            Aucune demande trouvée.
           </div>
         ) : requests.map((r, i) => (
           <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 20px', borderBottom: i < requests.length - 1 ? `1px solid ${C.accent}` : 'none', flexWrap: 'wrap' }}>
@@ -634,7 +636,8 @@ const AdminBlog = () => {
           <div style={{ padding: '48px', textAlign: 'center', color: C.light, fontFamily: SANS }}>Chargement…</div>
         ) : articles.length === 0 ? (
           <div style={{ padding: '48px', textAlign: 'center', color: C.light, fontFamily: SANS }}>
-                        Aucun article. Créez le premier !
+            <div style={{ fontSize: '2rem', marginBottom: '8px' }}>✍️</div>
+            Aucun article. Créez le premier !
           </div>
         ) : articles.map((a, i) => (
           <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 20px', borderBottom: i < articles.length - 1 ? `1px solid ${C.accent}` : 'none', flexWrap: 'wrap' }}>
@@ -648,7 +651,7 @@ const AdminBlog = () => {
               </div>
             </div>
             <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '3px 10px', borderRadius: '100px', backgroundColor: a.publie ? '#DCFCE7' : '#F3F4F6', color: a.publie ? '#166534' : C.light, fontFamily: SANS, flexShrink: 0 }}>
-              {a.publie ? 'Publié' : 'Brouillon'}
+              {a.publie ? '✓ Publié' : '○ Brouillon'}
             </span>
             <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
               <motion.button onClick={() => togglePublish(a)} whileTap={{ scale: 0.93 }} title={a.publie ? 'Dépublier' : 'Publier'}
@@ -698,7 +701,7 @@ const AdminVerifications = ({ onStatsRefresh }) => {
     setActionLoading(prev => ({ ...prev, [id]: null }));
     if (res.error) { showToast(`Erreur : ${res.error}`); return; }
     setTuteurs(prev => prev.filter(t => t.id !== id));
-    showToast(action === 'approve' ? 'Tuteur approuvé — il est maintenant visible.' : 'Tuteur rejeté — compte converti en élève.');
+    showToast(action === 'approve' ? '✅ Tuteur approuvé — il est maintenant visible.' : '❌ Tuteur rejeté — compte converti en élève.');
     onStatsRefresh();
   };
 
@@ -726,7 +729,8 @@ const AdminVerifications = ({ onStatsRefresh }) => {
 
       {!loading && tuteurs.length === 0 && (
         <div style={{ textAlign: 'center', padding: '64px 32px', backgroundColor: C.surface, borderRadius: '20px', border: `1px solid ${C.accent}` }}>
-                    <div style={{ fontFamily: SERIF, fontSize: '1.2rem', color: C.text, fontWeight: 700, marginBottom: '8px' }}>Tout est à jour</div>
+          <div style={{ fontSize: '48px', marginBottom: '12px' }}>✅</div>
+          <div style={{ fontFamily: SERIF, fontSize: '1.2rem', color: C.text, fontWeight: 700, marginBottom: '8px' }}>Tout est à jour</div>
           <div style={{ color: C.light, fontSize: '0.9rem', fontFamily: SANS }}>Aucun tuteur en attente de vérification.</div>
         </div>
       )}
@@ -734,20 +738,20 @@ const AdminVerifications = ({ onStatsRefresh }) => {
       <AnimatePresence>
         {tuteurs.map(t => (
           <motion.div key={t.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: -20 }} layout
-            style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '24px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(10,27,68,0.05)' }}>
+            style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '24px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(62,42,31,0.05)' }}>
 
             {/* En-tête tuteur */}
             <div style={{ display: 'flex', gap: '16px', marginBottom: '16px' }}>
               <div style={{ width: '56px', height: '56px', borderRadius: '16px', overflow: 'hidden', flexShrink: 0, backgroundColor: C.accent, display: 'grid', placeItems: 'center', fontSize: '24px' }}>
                 {t.photo
                   ? <img src={t.photo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                  : `${(t.prenom || '')[0] || ''}${(t.nom || '')[0] || ''}`.toUpperCase()}
+                  : '👨🏾‍🏫'}
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 800, color: C.text, fontSize: '1.05rem', fontFamily: SANS }}>{t.prenom} {t.nom}</div>
                 <div style={{ fontSize: '0.82rem', color: C.light, fontFamily: SANS }}>{t.email}</div>
                 <div style={{ fontSize: '0.8rem', color: C.muted, fontFamily: SANS, marginTop: '2px' }}>
-                  {t.region && `${t.region} · `}Inscrit le {fmtDate(t.createdAt)}
+                  {t.region && `📍 ${t.region} · `}Inscrit le {fmtDate(t.createdAt)}
                 </div>
               </div>
               {t.tarif && (
@@ -761,7 +765,7 @@ const AdminVerifications = ({ onStatsRefresh }) => {
             {/* Diplôme */}
             {t.diplome && (
               <div style={{ marginBottom: '12px', padding: '10px 14px', backgroundColor: '#F0F9FF', borderRadius: '10px', border: '1px solid #BAE6FD' }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369A1', fontFamily: SANS }}>Diplôme : </span>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0369A1', fontFamily: SANS }}>🎓 Diplôme : </span>
                 <span style={{ fontSize: '0.85rem', color: '#0C4A6E', fontFamily: SANS }}>{t.diplome}</span>
               </div>
             )}
@@ -780,7 +784,7 @@ const AdminVerifications = ({ onStatsRefresh }) => {
                   <span key={m} style={{ backgroundColor: `${C.primary}15`, color: C.primary, padding: '3px 10px', borderRadius: '100px', fontSize: '0.78rem', fontWeight: 700, fontFamily: SANS }}>{m}</span>
                 ))}
                 {t.modeCours && (
-                  <span style={{ backgroundColor: '#F0FDF4', color: '#166534', padding: '3px 10px', borderRadius: '100px', fontSize: '0.78rem', fontWeight: 700, fontFamily: SANS }}>{t.modeCours}</span>
+                  <span style={{ backgroundColor: '#F0FDF4', color: '#166534', padding: '3px 10px', borderRadius: '100px', fontSize: '0.78rem', fontWeight: 700, fontFamily: SANS }}>📍 {t.modeCours}</span>
                 )}
               </div>
             )}
@@ -837,7 +841,7 @@ export default function AdminPage({ currentUser, onGoHome, onLogout }) {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: C.background, display: 'flex', fontFamily: SANS }}>
-      <style>{` *, *::before, *::after { box-sizing: border-box; }`}</style>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; }`}</style>
 
       {/* ── SIDEBAR ── */}
       <aside style={{ width: '256px', flexShrink: 0, backgroundColor: C.surface, borderRight: `1px solid ${C.accent}`, position: 'sticky', top: 0, height: '100vh', display: 'flex', flexDirection: 'column', padding: '24px 16px', overflowY: 'auto' }}>
@@ -884,7 +888,7 @@ export default function AdminPage({ currentUser, onGoHome, onLogout }) {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <div style={{ backgroundColor: '#FEE2E2', color: '#991B1B', padding: '4px 12px', borderRadius: '100px', fontSize: '0.78rem', fontWeight: 700, fontFamily: SANS }}>
-              Admin
+              🛡️ Admin
             </div>
             <span style={{ fontWeight: 600, fontSize: '0.9rem', color: C.text }}>{currentUser.prenom}</span>
           </div>
