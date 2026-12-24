@@ -1,6 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; overflow-x: hidden; }
-body { background-color: #FFFDF5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { font-family: 'Figtree Variable', sans-serif; color: #0A1B44; background-color: #F5F8FF; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img, picture, video, canvas { max-width: 100%; height: auto; display: block; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -10,7 +10,7 @@ img, picture, video, canvas { max-width: 100%; height: auto; display: block; }
 /* Scrollbar fine */
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #E9D5A0; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #D5E1F8; border-radius: 10px; }
 
 /* Responsive helpers */
 @media (max-width: 768px) {
