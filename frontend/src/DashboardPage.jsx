@@ -19,12 +19,12 @@ const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
 const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 const C = {
-  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
-  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
-  muted: '#524036', light: '#6B7280', border: '#E9D5A0',
+  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
+  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
+  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8',
 };
-const SERIF = '"Playfair Display", serif';
-const SANS = '"Inter", sans-serif';
+const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
+const SANS = '"Figtree Variable", "Figtree", sans-serif';
 
 
 // ─── Composants utilitaires réutilisables dans le dashboard ──────────────────
@@ -32,16 +32,16 @@ const SANS = '"Inter", sans-serif';
 // Badge de statut de demande avec couleur sémantique (vert/orange/rouge)
 export const StatusPill = ({ status }) => {
   const map = {
-    CONFIRMEE: { bg: '#DCFCE7', color: '#166534', label: '✓ Confirmée' },
-    EN_ATTENTE: { bg: '#FEF3C7', color: '#B45309', label: '⏳ En attente' },
-    REFUSEE: { bg: '#FEE2E2', color: '#991B1B', label: '✕ Refusée' },
+    CONFIRMEE: { bg: '#DCFCE7', color: '#166534', label: 'Confirmée' },
+    EN_ATTENTE: { bg: '#FEF3C7', color: '#B45309', label: 'En attente' },
+    REFUSEE: { bg: '#FEE2E2', color: '#991B1B', label: 'Refusée' },
   };
   const s = map[status] || map['EN_ATTENTE'];
   return <span style={{ backgroundColor: s.bg, color: s.color, padding: '3px 10px', borderRadius: '100px', fontSize: '0.78rem', fontWeight: 700 }}>{s.label}</span>;
 };
 
 const Card = ({ children, style = {} }) => (
-  <div style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '24px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(62,42,31,0.05)', ...style }}>
+  <div style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '24px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(10,27,68,0.05)', ...style }}>
     {children}
   </div>
 );
@@ -80,7 +80,7 @@ const UserAvatar = ({ user, size = 100, radius = '28px' }) => (
   <div style={{ width: size, height: size, borderRadius: radius, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: C.accent, flexShrink: 0 }}>
     {user?.photo
       ? <img src={user.photo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-      : <span style={{ fontSize: size * 0.45 }}>{(user?.role === 'tuteur' || user?.role === 'TUTEUR') ? '👨🏾‍🏫' : '🎓'}</span>
+      : <span style={{ fontSize: size * 0.34, fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{`${(user?.prenom || '')[0] || ''}${(user?.nom || '')[0] || ''}`.toUpperCase()}</span>
     }
   </div>
 );
@@ -104,10 +104,10 @@ const ContactModal = ({ data, onClose }) => {
     <AnimatePresence>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
-        style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(62,42,31,0.45)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+        style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(10,27,68,0.45)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
         <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
           onClick={e => e.stopPropagation()}
-          style={{ backgroundColor: C.surface, borderRadius: '24px', padding: '36px', width: '100%', maxWidth: '420px', boxShadow: '0 24px 64px rgba(62,42,31,0.18)', position: 'relative' }}>
+          style={{ backgroundColor: C.surface, borderRadius: '24px', padding: '36px', width: '100%', maxWidth: '420px', boxShadow: '0 24px 64px rgba(10,27,68,0.18)', position: 'relative' }}>
           <button onClick={onClose} style={{ position: 'absolute', top: '18px', right: '18px', background: 'none', border: 'none', cursor: 'pointer', color: C.light, padding: '6px' }}><X size={20} /></button>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', marginBottom: '28px' }}>
             <div style={{ width: '56px', height: '56px', borderRadius: '16px', backgroundColor: '#DCFCE7', display: 'grid', placeItems: 'center' }}>
@@ -186,7 +186,7 @@ const DashboardEleve = ({ user, requests, onTuteurs, onUpdateRequests }) => {
               const tuteurNom = r.tuteur ? `${r.tuteur.prenom} ${r.tuteur.nom}` : '—';
               return (
                 <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 16px', borderRadius: '14px', backgroundColor: C.background, border: `1px solid ${C.accent}` }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: C.accent, display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '22px' }}>📚</div>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: C.accent, display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '1rem', fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{tuteurNom.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}</div>
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 700, color: C.text, fontSize: '0.95rem' }}>{tuteurNom}</div>
                     <div style={{ fontSize: '0.85rem', color: C.muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.matiere} · {r.duree} · {(r.jours || []).join(', ')}</div>
@@ -274,7 +274,7 @@ const DashboardTuteur = ({ user, requests, onUpdateRequests }) => {
       {/* Bannière de vérification en attente */}
       {!user.verifie && (
         <div style={{ marginBottom: '20px', backgroundColor: '#FFF7ED', border: '1.5px solid #FED7AA', borderRadius: '16px', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <span style={{ fontSize: '24px', flexShrink: 0 }}>⏳</span>
+          
           <div>
             <div style={{ fontWeight: 700, color: '#C2410C', fontSize: '0.95rem', fontFamily: SANS }}>Profil en cours de vérification</div>
             <div style={{ fontSize: '0.85rem', color: '#9A3412', fontFamily: SANS, lineHeight: 1.5, marginTop: '2px' }}>
@@ -302,8 +302,8 @@ const DashboardTuteur = ({ user, requests, onUpdateRequests }) => {
             ) : myReqs.slice().reverse().map(r => {
               const eleveNom = r.eleve ? `${r.eleve.prenom} ${r.eleve.nom}` : '—';
               return (
-                <div key={r.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '14px 16px', borderRadius: '14px', backgroundColor: C.background, border: `1px solid ${r.status === 'EN_ATTENTE' ? 'rgba(249,115,22,0.3)' : C.accent}` }}>
-                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: C.accent, display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '22px' }}>🎓</div>
+                <div key={r.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '16px', padding: '14px 16px', borderRadius: '14px', backgroundColor: C.background, border: `1px solid ${r.status === 'EN_ATTENTE' ? 'rgba(11,63,191,0.3)' : C.accent}` }}>
+                  <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: C.accent, display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '1rem', fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{eleveNom.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase()}</div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 700, color: C.text, fontSize: '0.95rem' }}>{eleveNom}</div>
                     <div style={{ fontSize: '0.85rem', color: C.muted }}>{r.matiere} · {r.duree}</div>
@@ -406,7 +406,7 @@ const DispoEditor = ({ value, onChange, readOnly = false }) => {
                           style={{
                             height: '32px', borderRadius: '8px',
                             backgroundColor: active ? C.accent : '#F3F4F6',
-                            border: `1.5px solid ${active ? 'rgba(249,115,22,0.35)' : '#E5E7EB'}`,
+                            border: `1.5px solid ${active ? 'rgba(11,63,191,0.35)' : '#E5E7EB'}`,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                             cursor: readOnly ? 'default' : 'pointer',
                             transition: 'all 0.15s',
@@ -431,7 +431,7 @@ const FieldInput = ({ label, value, onChange, type = 'text', readOnly = false, p
   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
     <label style={{ fontSize: '0.78rem', fontWeight: 700, color: C.light, textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: SANS }}>{label}</label>
     <input type={type} value={value} onChange={onChange} readOnly={readOnly} placeholder={placeholder}
-      style={{ padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${readOnly ? C.accent : C.border || '#E9D5A0'}`, backgroundColor: readOnly ? C.background : C.surface, fontSize: '0.93rem', fontFamily: SANS, color: readOnly ? C.light : C.text, outline: 'none', width: '100%', boxSizing: 'border-box', cursor: readOnly ? 'default' : 'text' }} />
+      style={{ padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${readOnly ? C.accent : C.border || '#D5E1F8'}`, backgroundColor: readOnly ? C.background : C.surface, fontSize: '0.93rem', fontFamily: SANS, color: readOnly ? C.light : C.text, outline: 'none', width: '100%', boxSizing: 'border-box', cursor: readOnly ? 'default' : 'text' }} />
   </div>
 );
 
@@ -439,7 +439,7 @@ const FieldSelect = ({ label, value, onChange, options, placeholder = '' }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
     <label style={{ fontSize: '0.78rem', fontWeight: 700, color: C.light, textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: SANS }}>{label}</label>
     <select value={value} onChange={onChange}
-      style={{ padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#E9D5A0'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: value ? C.text : C.light, outline: 'none', cursor: 'pointer', appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', paddingRight: '36px' }}>
+      style={{ padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#D5E1F8'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: value ? C.text : C.light, outline: 'none', cursor: 'pointer', appearance: 'none', backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', paddingRight: '36px' }}>
       <option value="">{placeholder}</option>
       {options.map(o => <option key={o} value={o}>{o}</option>)}
     </select>
@@ -577,10 +577,10 @@ const MonProfil = ({ user, onUserUpdate }) => {
       <Card>
         <div style={{ display: 'flex', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ position: 'relative', flexShrink: 0 }}>
-            <div style={{ width: '96px', height: '96px', borderRadius: '22px', overflow: 'hidden', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `2px solid ${C.border || '#E9D5A0'}` }}>
+            <div style={{ width: '96px', height: '96px', borderRadius: '22px', overflow: 'hidden', backgroundColor: C.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', border: `2px solid ${C.border || '#D5E1F8'}` }}>
               {form.photo
                 ? <img src={form.photo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                : <span style={{ fontSize: '42px' }}>{isTuteur ? '👨🏾‍🏫' : '🎓'}</span>}
+                : <span style={{ fontSize: '2rem', fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{`${(user.prenom || '')[0] || ''}${(user.nom || '')[0] || ''}`.toUpperCase()}</span>}
             </div>
             <motion.button onClick={() => !uploading && fileRef.current?.click()} whileHover={{ scale: uploading ? 1 : 1.1 }} whileTap={{ scale: uploading ? 1 : 0.9 }} title={uploading ? 'Upload en cours…' : 'Changer la photo'}
               style={{ position: 'absolute', bottom: '-6px', right: '-6px', width: '28px', height: '28px', borderRadius: '50%', border: `2px solid ${C.surface}`, backgroundColor: uploading ? C.muted : C.primary, color: '#fff', cursor: uploading ? 'wait' : 'pointer', display: 'grid', placeItems: 'center' }}>
@@ -593,9 +593,9 @@ const MonProfil = ({ user, onUserUpdate }) => {
             <div style={{ fontFamily: SERIF, fontSize: '1.4rem', fontWeight: 800, color: C.text, lineHeight: 1.2 }}>{user.prenom} {user.nom}</div>
             <div style={{ marginTop: '8px', display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
               <span style={{ backgroundColor: isTuteur ? '#FEF3C7' : '#EDE9FE', color: isTuteur ? '#B45309' : '#5B21B6', padding: '3px 12px', borderRadius: '100px', fontSize: '0.78rem', fontWeight: 700, fontFamily: SANS }}>
-                {isTuteur ? '👨🏾‍🏫 Tuteur' : '🎓 Élève'}
+                {isTuteur ? 'Tuteur' : 'Élève'}
               </span>
-              {user.region && <span style={{ color: C.muted, fontSize: '0.83rem', fontFamily: SANS }}>📍 {user.region}</span>}
+              {user.region && <span style={{ color: C.muted, fontSize: '0.83rem', fontFamily: SANS }}>{user.region}</span>}
             </div>
           </div>
 
@@ -603,7 +603,7 @@ const MonProfil = ({ user, onUserUpdate }) => {
             {!editing ? (
               <motion.button onClick={() => setEditing(true)} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
                 style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', borderRadius: '12px', border: `2px solid ${C.primary}`, backgroundColor: 'transparent', color: C.primary, fontSize: '0.9rem', fontWeight: 700, cursor: 'pointer', fontFamily: SANS }}>
-                ✏️ Modifier
+                Modifier
               </motion.button>
             ) : (
               <>
@@ -613,7 +613,7 @@ const MonProfil = ({ user, onUserUpdate }) => {
                 </motion.button>
                 <motion.button onClick={save} disabled={saving} whileTap={{ scale: 0.97 }}
                   style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 20px', borderRadius: '12px', border: 'none', backgroundColor: saving ? C.muted : C.primary, color: '#fff', fontSize: '0.9rem', fontWeight: 700, cursor: saving ? 'default' : 'pointer', fontFamily: SANS }}>
-                  {saving ? '⏳ Sauvegarde…' : <><Check size={15} /> Sauvegarder</>}
+                  {saving ? 'Sauvegarde…' : <><Check size={15} /> Sauvegarder</>}
                 </motion.button>
               </>
             )}
@@ -659,17 +659,17 @@ const MonProfil = ({ user, onUserUpdate }) => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <label style={{ fontSize: '0.78rem', fontWeight: 700, color: C.light, textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: SANS }}>Bio</label>
                   <textarea value={form.bio || ''} onChange={e => set('bio', e.target.value)} rows={3} placeholder="Décrivez votre expérience et votre approche pédagogique…"
-                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#E9D5A0'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.55, boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#D5E1F8'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.55, boxSizing: 'border-box' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <label style={{ fontSize: '0.78rem', fontWeight: 700, color: C.light, textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: SANS }}>Expérience</label>
                   <textarea value={form.experience || ''} onChange={e => set('experience', e.target.value)} rows={2} placeholder="Ex : 5 ans d'enseignement au lycée Mariama Bâ…"
-                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#E9D5A0'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.55, boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#D5E1F8'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.55, boxSizing: 'border-box' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   <label style={{ fontSize: '0.78rem', fontWeight: 700, color: C.light, textTransform: 'uppercase', letterSpacing: '0.5px', fontFamily: SANS }}>Méthodologie</label>
                   <textarea value={form.methodologie || ''} onChange={e => set('methodologie', e.target.value)} rows={2} placeholder="Ex : Cours structurés avec exercices pratiques et suivi hebdomadaire…"
-                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#E9D5A0'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.55, boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#D5E1F8'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.55, boxSizing: 'border-box' }} />
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr', gap: '14px' }}>
                   <FieldSelect label="Diplôme" value={form.diplome || ''} onChange={e => set('diplome', e.target.value)} options={PF_DIPLOMES} placeholder="Votre diplôme" />
@@ -688,7 +688,7 @@ const MonProfil = ({ user, onUserUpdate }) => {
                     onChange={e => set('formations', e.target.value.split('\n'))}
                     rows={3}
                     placeholder={'Ex :\nMaster Mathématiques — UCAD 2021\nBAC S mention Bien — Lycée Mariama Bâ 2018'}
-                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#E9D5A0'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.65, boxSizing: 'border-box' }}
+                    style={{ width: '100%', padding: '11px 14px', borderRadius: '12px', border: `1.5px solid ${C.border || '#D5E1F8'}`, backgroundColor: C.surface, fontSize: '0.93rem', fontFamily: SANS, color: C.text, outline: 'none', resize: 'vertical', lineHeight: 1.65, boxSizing: 'border-box' }}
                   />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -772,10 +772,10 @@ const MonProfil = ({ user, onUserUpdate }) => {
 const PAY_KEY = 'etutorat_pay_';
 
 const MOYENS = [
-  { id: 'orange', label: 'Orange Money', color: '#FF6200', emoji: '🟠' },
-  { id: 'wave',   label: 'Wave',         color: '#1A73E8', emoji: '🔵' },
-  { id: 'free',   label: 'Free Money',   color: '#9333EA', emoji: '🟣' },
-  { id: 'cash',   label: 'Espèces',      color: '#16A34A', emoji: '💵' },
+  { id: 'orange', label: 'Orange Money', color: '#FF6200' },
+  { id: 'wave',   label: 'Wave',         color: '#1A73E8' },
+  { id: 'free',   label: 'Free Money',   color: '#9333EA' },
+  { id: 'cash',   label: 'Espèces',      color: '#16A34A' },
 ];
 
 const PaiementsPanel = ({ user, requests }) => {
@@ -848,7 +848,7 @@ const PaiementsPanel = ({ user, requests }) => {
               <div key={m.id}>
                 <motion.div onClick={() => toggle(m.id)} whileTap={{ scale: 0.99 }}
                   style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', borderRadius: '14px', border: `2px solid ${active ? m.color : C.accent}`, backgroundColor: active ? `${m.color}10` : C.background, cursor: 'pointer', transition: 'all 0.2s' }}>
-                  <span style={{ fontSize: '22px' }}>{m.emoji}</span>
+                  <span style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: m.color, flexShrink: 0 }} />
                   <div style={{ flex: 1 }}>
                     <div style={{ fontWeight: 700, color: C.text, fontSize: '0.95rem', fontFamily: SANS }}>{m.label}</div>
                     {m.id !== 'cash' && active && config.numeros[m.id] && (
@@ -893,20 +893,19 @@ const PaiementsPanel = ({ user, requests }) => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {confirmedReqs.map(r => (
               <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 16px', borderRadius: '14px', backgroundColor: C.background, border: `1px solid ${C.accent}` }}>
-                <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#DCFCE710', border: '1.5px solid #86EFAC', display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '20px' }}>📚</div>
+                <div style={{ width: '44px', height: '44px', borderRadius: '12px', backgroundColor: '#DCFCE710', border: '1.5px solid #86EFAC', display: 'grid', placeItems: 'center', flexShrink: 0, fontSize: '1rem', fontWeight: 700, color: '#166534', fontFamily: SERIF }}>{(r.matiere || '?')[0]}</div>
                 <div style={{ flex: 1 }}>
                   <div style={{ fontWeight: 700, color: C.text, fontSize: '0.93rem', fontFamily: SANS }}>{isTuteur ? (r.eleve ? `${r.eleve.prenom} ${r.eleve.nom}` : 'Élève') : (r.tuteur ? `${r.tuteur.prenom} ${r.tuteur.nom}` : '—')}</div>
                   <div style={{ fontSize: '0.83rem', color: C.muted, fontFamily: SANS }}>{r.matiere} · {r.duree}</div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
                   <div style={{ fontWeight: 800, color: C.primary, fontSize: '1rem', fontFamily: SERIF }}>{r.tarif ? `${Number(r.tarif).toLocaleString('fr-FR')} FCFA` : 'À négocier'}</div>
-                  <span style={{ fontSize: '0.75rem', backgroundColor: '#DCFCE7', color: '#166534', padding: '2px 10px', borderRadius: '100px', fontWeight: 700 }}>✓ Confirmée</span>
+                  <span style={{ fontSize: '0.75rem', backgroundColor: '#DCFCE7', color: '#166534', padding: '2px 10px', borderRadius: '100px', fontWeight: 700 }}>Confirmée</span>
                 </div>
               </div>
             ))}
           </div>
           <div style={{ marginTop: '16px', padding: '14px 16px', borderRadius: '12px', backgroundColor: C.accent, border: `1px solid ${C.secondary}50`, display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
-            <span style={{ fontSize: '18px', flexShrink: 0 }}>💡</span>
             <p style={{ margin: 0, fontSize: '0.85rem', color: C.muted, lineHeight: 1.55, fontFamily: SANS }}>
               {isTuteur
                 ? 'Partagez vos coordonnées de paiement avec vos élèves via la messagerie ou directement lors de la séance.'
@@ -921,7 +920,6 @@ const PaiementsPanel = ({ user, requests }) => {
         <CardTitle>{isTuteur ? 'Historique des séances confirmées' : 'Mes séances confirmées'}</CardTitle>
         {confirmedReqs.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '32px 16px', color: C.light, fontFamily: SANS }}>
-            <div style={{ fontSize: '2rem', marginBottom: '10px' }}>📋</div>
             <p style={{ margin: 0, fontSize: '0.9rem' }}>Aucune séance confirmée pour l'instant.</p>
           </div>
         ) : (
@@ -934,7 +932,7 @@ const PaiementsPanel = ({ user, requests }) => {
               return (
                 <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '13px 0', borderBottom: i < confirmedReqs.length - 1 ? `1px solid ${C.accent}` : 'none' }}>
                   <div style={{ width: '40px', height: '40px', borderRadius: '12px', backgroundColor: '#DCFCE7', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                    <span style={{ fontSize: '18px' }}>✅</span>
+                    <Check size={18} color="#166534" />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 600, color: C.text, fontSize: '0.9rem', fontFamily: SANS, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -1108,7 +1106,7 @@ const MessagesPanel = ({ currentUser }) => {
   const showChat = !isMobile || activeId !== null;
 
   return (
-    <div style={{ display: 'flex', flex: 1, overflow: 'hidden', backgroundColor: C.surface, borderRadius: '20px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(62,42,31,0.05)' }}>
+    <div style={{ display: 'flex', flex: 1, overflow: 'hidden', backgroundColor: C.surface, borderRadius: '20px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 16px rgba(10,27,68,0.05)' }}>
 
       {/* ── Liste conversations ── */}
       {showList && <div style={{ width: isMobile ? '100%' : '300px', flexShrink: 0, borderRight: isMobile ? 'none' : `1px solid ${C.accent}`, display: 'flex', flexDirection: 'column', backgroundColor: C.background }}>
@@ -1138,11 +1136,11 @@ const MessagesPanel = ({ currentUser }) => {
             const nom = conv.contact ? `${conv.contact.prenom} ${conv.contact.nom}` : 'Contact';
             const isActive = conv.id === activeId;
             return (
-              <motion.div key={conv.id} onClick={() => setActiveId(conv.id)} whileHover={{ backgroundColor: isActive ? C.accent : '#FFF8EE' }}
+              <motion.div key={conv.id} onClick={() => setActiveId(conv.id)} whileHover={{ backgroundColor: isActive ? C.accent : '#F0F5FF' }}
                 style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', cursor: 'pointer', backgroundColor: isActive ? C.accent : 'transparent', borderLeft: `3px solid ${isActive ? C.primary : 'transparent'}`, transition: 'background 0.15s' }}>
                 <div style={{ position: 'relative', flexShrink: 0 }}>
                   <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: isActive ? C.surface : C.accent, display: 'grid', placeItems: 'center', fontSize: '22px' }}>
-                    {conv.contact?.role === 'TUTEUR' ? '👨🏾‍🏫' : '👩🏾‍🎓'}
+                    <span style={{ fontSize: '0.95rem', fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{`${(conv.contact?.prenom || '')[0] || ''}${(conv.contact?.nom || '')[0] || ''}`.toUpperCase()}</span>
                   </div>
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
@@ -1178,7 +1176,7 @@ const MessagesPanel = ({ currentUser }) => {
                 <button onClick={() => setActiveId(null)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: C.primary, fontSize: '1.1rem', padding: '4px 8px 4px 0', fontWeight: 700, fontFamily: SANS }}>←</button>
               )}
               <div style={{ width: '42px', height: '42px', borderRadius: '12px', backgroundColor: C.accent, display: 'grid', placeItems: 'center', fontSize: '20px' }}>
-                {activeConv.contact?.role === 'TUTEUR' ? '👨🏾‍🏫' : '👩🏾‍🎓'}
+                <span style={{ fontSize: '0.95rem', fontWeight: 700, color: C.primary, fontFamily: SERIF }}>{`${(activeConv.contact?.prenom || '')[0] || ''}${(activeConv.contact?.nom || '')[0] || ''}`.toUpperCase()}</span>
               </div>
               <div>
                 <div style={{ fontWeight: 700, color: C.text, fontSize: '0.96rem' }}>
@@ -1220,7 +1218,7 @@ const MessagesPanel = ({ currentUser }) => {
                       backgroundColor: isMe ? C.primary : C.surface,
                       color: isMe ? '#fff' : C.text,
                       fontSize: '0.9rem', lineHeight: 1.55,
-                      boxShadow: isMe ? '0 4px 12px rgba(249,115,22,0.22)' : '0 2px 8px rgba(62,42,31,0.07)',
+                      boxShadow: isMe ? '0 4px 12px rgba(11,63,191,0.22)' : '0 2px 8px rgba(10,27,68,0.07)',
                       border: isMe ? 'none' : `1px solid ${C.accent}`,
                     }}>
                       <div>{msg.text}</div>
@@ -1286,7 +1284,7 @@ const NotifCenter = ({ notifications, unread, onMarkRead, onMarkAll }) => {
       <AnimatePresence>
         {open && (
           <motion.div initial={{ opacity: 0, y: 8, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4, scale: 0.97 }} transition={{ duration: 0.18 }}
-            style={{ position: 'fixed', top: '68px', right: '12px', left: '12px', maxWidth: '360px', marginLeft: 'auto', maxHeight: '480px', backgroundColor: C.surface, borderRadius: '20px', border: `1px solid ${C.accent}`, boxShadow: '0 16px 48px rgba(62,42,31,0.14)', overflow: 'hidden', display: 'flex', flexDirection: 'column', zIndex: 200 }}>
+            style={{ position: 'fixed', top: '68px', right: '12px', left: '12px', maxWidth: '360px', marginLeft: 'auto', maxHeight: '480px', backgroundColor: C.surface, borderRadius: '20px', border: `1px solid ${C.accent}`, boxShadow: '0 16px 48px rgba(10,27,68,0.14)', overflow: 'hidden', display: 'flex', flexDirection: 'column', zIndex: 200 }}>
 
             <div style={{ padding: '16px 18px 12px', borderBottom: `1px solid ${C.accent}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
               <div style={{ fontFamily: SERIF, fontSize: '1.05rem', fontWeight: 700, color: C.text }}>
@@ -1306,7 +1304,7 @@ const NotifCenter = ({ notifications, unread, onMarkRead, onMarkAll }) => {
               ) : notifications.map(n => (
                 <motion.div key={n.id} onClick={() => onMarkRead(n.id)} whileHover={{ backgroundColor: C.background }}
                   style={{ display: 'flex', gap: '12px', padding: '13px 18px', cursor: 'pointer', backgroundColor: n.read ? 'transparent' : `${C.accent}70`, borderBottom: `1px solid ${C.accent}40`, transition: 'background 0.15s' }}>
-                  <div style={{ width: '40px', height: '40px', borderRadius: '12px', backgroundColor: n.read ? C.background : C.accent, display: 'grid', placeItems: 'center', fontSize: '17px', flexShrink: 0 }}>{n.emoji}</div>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '12px', backgroundColor: n.read ? C.background : C.accent, display: 'grid', placeItems: 'center', flexShrink: 0 }}><Bell size={16} color={n.read ? C.light : C.primary} /></div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginBottom: '3px' }}>
                       <span style={{ fontWeight: n.read ? 600 : 800, fontSize: '0.87rem', color: C.text, fontFamily: SANS }}>{n.title}</span>
@@ -1355,8 +1353,7 @@ const NotificationsPanel = ({ notifications, onMarkRead, onMarkAll }) => {
 
       {notifications.length === 0 ? (
         <div style={{ backgroundColor: C.surface, borderRadius: '20px', padding: '60px 24px', textAlign: 'center', border: `1px solid ${C.accent}` }}>
-          <div style={{ fontSize: '48px', marginBottom: '12px' }}>🔔</div>
-          <p style={{ fontFamily: SERIF, fontSize: '1.1rem', color: C.muted, margin: '0 0 6px', fontWeight: 700 }}>Aucune notification</p>
+                    <p style={{ fontFamily: SERIF, fontSize: '1.1rem', color: C.muted, margin: '0 0 6px', fontWeight: 700 }}>Aucune notification</p>
           <p style={{ color: C.light, fontSize: '0.9rem', margin: 0, fontFamily: SANS }}>Vous serez averti des nouvelles demandes et mises à jour ici.</p>
         </div>
       ) : (
@@ -1375,7 +1372,7 @@ const NotificationsPanel = ({ notifications, onMarkRead, onMarkAll }) => {
                   transition: 'all 0.15s',
                 }}>
                 <div style={{ width: '46px', height: '46px', borderRadius: '14px', backgroundColor: n.read ? C.background : C.accent, display: 'grid', placeItems: 'center', fontSize: '20px', flexShrink: 0 }}>
-                  {n.emoji}
+                  <Bell size={18} color={n.read ? C.light : C.primary} />
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '4px' }}>
@@ -1433,14 +1430,13 @@ const EmailVerifyBanner = ({ userId }) => {
   };
 
   return (
-    <div style={{ backgroundColor: '#FEF3C7', borderBottom: '1px solid #FDE68A', padding: '10px 32px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-      <span style={{ fontSize: '1.1rem' }}>📧</span>
-      <span style={{ flex: 1, fontSize: '0.88rem', color: '#92400E', fontFamily: SANS, fontWeight: 500 }}>
+    <div style={{ backgroundColor: '#FFF7ED', borderBottom: '1px solid #FED7AA', padding: '10px 32px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <span style={{ flex: 1, fontSize: '0.88rem', color: '#92400E', fontFamily: SANS, fontWeight: 500 }}>
         {sent ? 'Email de vérification renvoyé ! Vérifiez votre boîte mail.' : 'Vérifiez votre adresse email pour activer toutes les fonctionnalités.'}
       </span>
       {!sent && (
         <button onClick={resend} disabled={sending}
-          style={{ fontSize: '0.82rem', fontWeight: 700, color: '#B45309', background: 'none', border: '1.5px solid #FDE68A', borderRadius: '8px', padding: '5px 14px', cursor: 'pointer', fontFamily: SANS }}>
+          style={{ fontSize: '0.82rem', fontWeight: 700, color: '#B45309', background: 'none', border: '1.5px solid #FED7AA', borderRadius: '8px', padding: '5px 14px', cursor: 'pointer', fontFamily: SANS }}>
           {sending ? 'Envoi…' : 'Renvoyer l\'email'}
         </button>
       )}
@@ -1541,13 +1537,13 @@ export default function DashboardPage({ currentUser, onGoHome, onTuteurs, onLogo
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: C.background, display: 'flex', flexDirection: isMobile ? 'column' : 'row', fontFamily: SANS }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; }`}</style>
+      <style>{` *, *::before, *::after { box-sizing: border-box; }`}</style>
 
       {/* ── SIDEBAR desktop ── */}
       {!isMobile && (
         <aside style={{ width: '260px', flexShrink: 0, backgroundColor: C.surface, borderRight: `1px solid ${C.accent}`, position: 'sticky', top: 0, height: '100vh', display: 'flex', flexDirection: 'column', padding: '24px 16px', overflowY: 'auto' }}>
           <div style={{ padding: '4px 8px', marginBottom: '28px' }}>
-            <img src="/logo.svg" alt="e-Tutorat" style={{ height: '44px', width: 'auto', objectFit: 'contain' }} />
+            <img src="/logo.png" alt="e-Tutorat" style={{ height: '44px', width: 'auto', objectFit: 'contain' }} />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', backgroundColor: C.accent, borderRadius: '16px', marginBottom: '24px' }}>
             <UserAvatar user={currentUser} size={42} radius="12px" />
@@ -1576,7 +1572,7 @@ export default function DashboardPage({ currentUser, onGoHome, onTuteurs, onLogo
         <header style={{ backgroundColor: C.surface, borderBottom: `1px solid ${C.accent}`, padding: isMobile ? '0 16px' : '0 32px', height: '60px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             {isMobile && (
-              <img src="/logo.svg" alt="e-Tutorat" style={{ height: '32px', width: 'auto', objectFit: 'contain' }} />
+              <img src="/logo.png" alt="e-Tutorat" style={{ height: '32px', width: 'auto', objectFit: 'contain' }} />
             )}
             <h1 style={{ fontFamily: SERIF, fontSize: isMobile ? '1.1rem' : '1.5rem', color: C.text, margin: 0, fontWeight: 700 }}>
               {navItems.find(n => n.id === activeNav)?.label || 'Tableau de bord'}

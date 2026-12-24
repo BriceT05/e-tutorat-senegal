@@ -7,12 +7,12 @@ import useIsMobile from './useIsMobile';
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const C = {
-  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
-  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
-  muted: '#524036', light: '#6B7280', border: '#E9D5A0',
+  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
+  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
+  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8',
 };
-const SERIF = '"Playfair Display", serif';
-const SANS  = '"Inter", sans-serif';
+const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
+const SANS  = '"Figtree Variable", "Figtree", sans-serif';
 
 // Section accordéon — ouverte par défaut, refermable au clic sur le titre
 const Section = ({ title, children }) => {
@@ -194,14 +194,14 @@ export default function LegalPage({ tab = 'cgu', onGoHome, onGoBack }) {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; } p { margin: 0 0 12px; } ul { margin: 0 0 12px; }`}</style>
+      <style>{` *, *::before, *::after { box-sizing: border-box; } p { margin: 0 0 12px; } ul { margin: 0 0 12px; }`}</style>
 
       {/* Header */}
       <header style={{ backgroundColor: C.surface, borderBottom: `1px solid ${C.accent}`, padding: '16px 5%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'sticky', top: 0, zIndex: 10 }}>
         <button onClick={onGoBack || onGoHome} style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', color: C.muted, fontSize: '0.95rem', fontWeight: 600, fontFamily: SANS }}>
           <ArrowLeft size={18} /> Retour
         </button>
-        <img src="/logo.svg" alt="e-Tutorat" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
+        <img src="/logo.png" alt="e-Tutorat" style={{ height: '40px', width: 'auto', objectFit: 'contain' }} />
         <div style={{ width: 80 }} />
       </header>
 
@@ -239,11 +239,6 @@ export default function LegalPage({ tab = 'cgu', onGoHome, onGoBack }) {
         </motion.div>
       </main>
 
-      <div style={{ position: 'fixed', bottom: 0, left: 0, width: '100%', display: 'flex', height: '6px', zIndex: 20 }}>
-        <div style={{ flex: 1, backgroundColor: '#00853F' }} />
-        <div style={{ flex: 1, backgroundColor: '#FDEF42' }} />
-        <div style={{ flex: 1, backgroundColor: '#E31B23' }} />
-      </div>
     </div>
   );
 }

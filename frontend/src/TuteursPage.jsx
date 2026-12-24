@@ -8,17 +8,17 @@ import api from './api.js';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   BookOpen, Search, Star, MapPin, Filter, X, ChevronDown,
-  ArrowLeft, SlidersHorizontal, Check, Users, Clock,
+  ArrowLeft, SlidersHorizontal, Check, Users,
   GraduationCap, ArrowRight, Heart,
 } from 'lucide-react';
 
 const C = {
-  primary: '#F97316', secondary: '#FBBF24', background: '#FFFDF5',
-  surface: '#FFFFFF', accent: '#FEF3C7', text: '#3E2A1F',
-  muted: '#524036', light: '#6B7280', border: '#E9D5A0',
+  primary: '#0B3FBF', secondary: '#2E8BFF', background: '#F5F8FF',
+  surface: '#FFFFFF', accent: '#E3EDFF', text: '#0A1B44',
+  muted: '#3F4F75', light: '#65739A', border: '#D5E1F8',
 };
-const SERIF = '"Playfair Display", serif';
-const SANS = '"Inter", sans-serif';
+const SERIF = '"Bricolage Grotesque Variable", "Bricolage Grotesque", sans-serif';
+const SANS = '"Figtree Variable", "Figtree", sans-serif';
 
 // ─── Normalisation des données backend ────────────────────────────────────────
 // Garantit des valeurs par défaut pour tous les champs optionnels du profil tuteur.
@@ -111,8 +111,8 @@ const TuteurCard = ({ t, onView, delay }) => {
   };
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay, duration: 0.4 }}
-      whileHover={{ y: -6, boxShadow: '0 24px 60px rgba(62,42,31,0.12)' }}
-      style={{ backgroundColor: C.surface, borderRadius: '24px', padding: '28px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 20px rgba(62,42,31,0.06)', cursor: 'pointer', position: 'relative', fontFamily: SANS }}>
+      whileHover={{ borderColor: C.primary }}
+      style={{ backgroundColor: C.surface, borderRadius: '16px', padding: '24px', border: `1px solid ${C.border}`, cursor: 'default', position: 'relative', fontFamily: SANS }}>
 
       {/* Fav button */}
       <button onClick={toggleFav}
@@ -123,10 +123,10 @@ const TuteurCard = ({ t, onView, delay }) => {
       {/* Header */}
       <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', marginBottom: '16px' }}>
         <div style={{ position: 'relative', flexShrink: 0 }}>
-          <div style={{ width: '64px', height: '64px', borderRadius: '18px', backgroundColor: C.accent, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px' }}>
+          <div style={{ width: '64px', height: '64px', borderRadius: '50%', backgroundColor: C.accent, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.3rem', fontWeight: 700, color: C.primary, fontFamily: SERIF }}>
             {t.photo
               ? <img src={t.photo} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-              : '👨🏾‍🏫'
+              : `${(t.prenom || '')[0] || ''}${(t.nom || '')[0] || ''}`.toUpperCase()
             }
           </div>
           {t.online && <div style={{ position: 'absolute', bottom: '2px', right: '2px', width: '14px', height: '14px', borderRadius: '50%', backgroundColor: '#22C55E', border: '2px solid white' }} />}
@@ -162,10 +162,10 @@ const TuteurCard = ({ t, onView, delay }) => {
           <span style={{ color: C.light, fontSize: '0.82rem' }}>({t.reviews})</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: C.light, fontSize: '0.82rem' }}>
-          <Clock size={13} /> {t.totalEleves} élève{t.totalEleves !== 1 ? 's' : ''}
+          {t.totalEleves} élève{t.totalEleves !== 1 ? 's' : ''}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: C.light, fontSize: '0.82rem' }}>
-          {t.mode === 'En ligne' ? '💻' : t.mode === 'À domicile' ? '🏠' : '🌐'} {t.mode}
+          {t.mode}
         </div>
       </div>
 
@@ -175,8 +175,8 @@ const TuteurCard = ({ t, onView, delay }) => {
           <span style={{ fontWeight: 900, fontSize: '1.15rem', color: C.text }}>{t.tarif.toLocaleString('fr-FR')} FCFA</span>
           <span style={{ fontSize: '0.82rem', color: C.light }}>/heure</span>
         </div>
-        <motion.button onClick={() => onView(t)} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-          style={{ padding: '10px 20px', borderRadius: '100px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '0.9rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 6px 16px rgba(249,115,22,0.3)', fontFamily: SANS }}>
+        <motion.button onClick={() => onView(t)} whileTap={{ scale: 0.97 }}
+          style={{ padding: '10px 20px', borderRadius: '100px', border: 'none', backgroundColor: C.primary, color: '#fff', fontSize: '0.9rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontFamily: SANS }}>
           Voir le profil <ArrowRight size={16} />
         </motion.button>
       </div>
@@ -199,10 +199,9 @@ const Sidebar = ({ filters, setFilters, count }) => {
   const activeCount = (filters.matieres?.length || 0) + (filters.niveaux?.length || 0) + (filters.regions?.length || 0) + (filters.modes?.length || 0) + (filters.maxTarif < 10000 ? 1 : 0);
 
   return (
-    <aside style={{ backgroundColor: C.surface, borderRadius: '24px', padding: '28px', border: `1px solid ${C.accent}`, boxShadow: '0 4px 20px rgba(62,42,31,0.05)', height: 'fit-content', position: 'sticky', top: '96px', fontFamily: SANS }}>
+    <aside style={{ backgroundColor: C.surface, borderRadius: '16px', padding: '24px', border: `1px solid ${C.border}`, height: 'fit-content', position: 'sticky', top: '96px', fontFamily: SANS }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <SlidersHorizontal size={20} color={C.primary} />
           <span style={{ fontWeight: 800, fontSize: '1.1rem', color: C.text }}>Filtres</span>
           {activeCount > 0 && <span style={{ backgroundColor: C.primary, color: '#fff', borderRadius: '50%', width: '22px', height: '22px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.75rem', fontWeight: 700 }}>{activeCount}</span>}
         </div>
@@ -211,7 +210,7 @@ const Sidebar = ({ filters, setFilters, count }) => {
         )}
       </div>
 
-      <div style={{ fontSize: '0.75rem', color: C.light, textTransform: 'uppercase', letterSpacing: '1px', fontWeight: 700, marginBottom: '8px' }}>{count} tuteur{count > 1 ? 's' : ''} trouvé{count > 1 ? 's' : ''}</div>
+      <div style={{ fontSize: '0.75rem', color: C.light, fontWeight: 600, marginBottom: '16px' }}>{count} tuteur{count > 1 ? 's' : ''} trouvé{count > 1 ? 's' : ''}</div>
 
       {[
         { key: 'matieres', label: 'Matière', list: MATIERES_LIST },
@@ -298,10 +297,10 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: C.background, fontFamily: SANS }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700;800;900&display=swap'); *, *::before, *::after { box-sizing: border-box; }`}</style>
+      <style>{` *, *::before, *::after { box-sizing: border-box; } @keyframes spin { to { transform: rotate(360deg); } }`}</style>
 
       {/* Navbar */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(255,253,245,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.accent}`, padding: '0 5%' }}>
+      <nav style={{ position: 'sticky', top: 0, zIndex: 50, backgroundColor: 'rgba(245,248,255,0.95)', backdropFilter: 'blur(16px)', borderBottom: `1px solid ${C.accent}`, padding: '0 5%' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto', minHeight: '64px', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: isMobile ? 'wrap' : 'nowrap', padding: isMobile ? '10px 0' : '0' }}>
           <nav aria-label="breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: '5px', flexShrink: 0, fontFamily: SANS }}>
             <button onClick={onGoHome} style={{ background: 'none', border: 'none', cursor: 'pointer', color: C.muted, fontSize: '0.88rem', fontWeight: 600, padding: 0 }}>Accueil</button>
@@ -309,7 +308,7 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
             <span style={{ color: C.text, fontSize: '0.88rem', fontWeight: 700 }}>Tuteurs</span>
           </nav>
           {!isMobile && (
-            <img src="/logo.svg" alt="e-Tutorat" style={{ height: '40px', width: 'auto', objectFit: 'contain', flexShrink: 0 }} />
+            <img src="/logo.png" alt="e-Tutorat" style={{ height: '40px', width: 'auto', objectFit: 'contain', flexShrink: 0 }} />
           )}
 
           {/* Search bar */}
@@ -340,13 +339,13 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
       </nav>
 
       {/* Page header */}
-      <div style={{ backgroundColor: C.surface, borderBottom: `1px solid ${C.accent}`, padding: '32px 5%' }}>
+      <div style={{ backgroundImage: 'linear-gradient(90deg, rgba(6,26,77,0.92) 0%, rgba(6,26,77,0.65) 60%, rgba(6,26,77,0.4) 100%), url(/img/tuteur-devoirs.webp)', backgroundSize: 'cover', backgroundPosition: 'center 30%', padding: isMobile ? '40px 5%' : '64px 5%' }}>
         <div style={{ maxWidth: '1400px', margin: '0 auto' }}>
-          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: C.text, margin: '0 0 8px', fontWeight: 700 }}>
-            Nos <span style={{ color: C.primary, fontStyle: 'italic' }}>tuteurs</span>
+          <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(2rem, 4vw, 3.2rem)', color: '#fff', margin: '0 0 12px', fontWeight: 700, lineHeight: 1.1 }}>
+            Trouvez votre tuteur
           </h1>
-          <p style={{ color: C.muted, fontSize: '1.05rem', margin: '0 0 20px' }}>
-            {filtered.length} tuteur{filtered.length > 1 ? 's' : ''} disponible{filtered.length > 1 ? 's' : ''} — sélectionnés et vérifiés par notre équipe.
+          <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '1.05rem', margin: '0 0 24px', maxWidth: '52ch', lineHeight: 1.6 }}>
+            {filtered.length} tuteur{filtered.length > 1 ? 's' : ''} disponible{filtered.length > 1 ? 's' : ''}, tous vérifiés par notre équipe.
           </p>
 
           {/* Quick filter pills */}
@@ -354,7 +353,6 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
             {['Mathématiques', 'Physique-Chimie', 'Français', 'Anglais', 'En ligne', 'Dakar'].map(pill => {
               const isMatiere = MATIERES_LIST.includes(pill);
               const isMode = MODES.includes(pill);
-              const isRegion = REGIONS_LIST.includes(pill);
               const key = isMatiere ? 'matieres' : isMode ? 'modes' : 'regions';
               const active = (filters[key] || []).includes(pill);
               return (
@@ -387,21 +385,19 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
           <AnimatePresence mode="popLayout">
             {loading ? (
               <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                style={{ textAlign: 'center', padding: '80px 40px', backgroundColor: C.surface, borderRadius: '24px', border: `1px solid ${C.accent}` }}>
-                <div style={{ fontSize: '48px', marginBottom: '16px', animation: 'spin 1.2s linear infinite', display: 'inline-block' }}>⏳</div>
+                style={{ textAlign: 'center', padding: '80px 40px', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}` }}>
+                <div style={{ width: '32px', height: '32px', margin: '0 auto 16px', border: `3px solid ${C.border}`, borderTopColor: C.primary, borderRadius: '50%', animation: 'spin 0.9s linear infinite' }} />
                 <p style={{ color: C.muted, fontSize: '1rem', fontFamily: SANS }}>Chargement des tuteurs…</p>
               </motion.div>
             ) : TUTEURS.length === 0 ? (
               <motion.div key="no-tuteurs" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                style={{ textAlign: 'center', padding: '80px 40px', backgroundColor: C.surface, borderRadius: '24px', border: `1px solid ${C.accent}` }}>
-                <div style={{ fontSize: '64px', marginBottom: '16px' }}>👨🏾‍🏫</div>
+                style={{ textAlign: 'center', padding: '80px 40px', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}` }}>
                 <h3 style={{ fontFamily: SERIF, fontSize: '1.6rem', color: C.text, margin: '0 0 12px' }}>Aucun tuteur inscrit pour l'instant</h3>
                 <p style={{ color: C.muted, fontSize: '1rem', lineHeight: 1.6 }}>Les premiers tuteurs qui créeront leur compte apparaîtront ici.</p>
               </motion.div>
             ) : filtered.length === 0 ? (
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                style={{ textAlign: 'center', padding: '80px 40px', backgroundColor: C.surface, borderRadius: '24px', border: `1px solid ${C.accent}` }}>
-                <div style={{ fontSize: '64px', marginBottom: '16px' }}>🔍</div>
+                style={{ textAlign: 'center', padding: '80px 40px', backgroundColor: C.surface, borderRadius: '16px', border: `1px solid ${C.border}` }}>
                 <h3 style={{ fontFamily: SERIF, fontSize: '1.6rem', color: C.text, margin: '0 0 10px' }}>Aucun tuteur trouvé</h3>
                 <p style={{ color: C.muted, fontSize: '1rem' }}>Essayez d'élargir vos critères de recherche.</p>
                 <button onClick={() => { setSearch(''); setFilters({ matieres: [], niveaux: [], regions: [], modes: [], maxTarif: 10000 }); }}
@@ -425,7 +421,7 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
         {isMobile && mobileFilter && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             onClick={() => setMobileFilter(false)}
-            style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(62,42,31,0.5)', zIndex: 200, display: 'flex', alignItems: 'flex-end' }}>
+            style={{ position: 'fixed', inset: 0, backgroundColor: 'rgba(10,27,68,0.5)', zIndex: 200, display: 'flex', alignItems: 'flex-end' }}>
             <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 30, stiffness: 300 }}
               onClick={e => e.stopPropagation()}
@@ -445,11 +441,6 @@ export default function TuteursPage({ onGoHome, onViewTuteur, currentUser }) {
       </AnimatePresence>
 
       {/* Bottom stripe */}
-      <div style={{ display: 'flex', height: '6px' }}>
-        <div style={{ flex: 1, backgroundColor: '#00853F' }} />
-        <div style={{ flex: 1, backgroundColor: '#FDEF42' }} />
-        <div style={{ flex: 1, backgroundColor: '#E31B23' }} />
-      </div>
     </div>
   );
 }
